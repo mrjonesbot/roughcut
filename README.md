@@ -89,12 +89,11 @@ retry that was reworded. Dropping it would silently lose real retakes; enabling 
 silently eat real content. It appears in `review.md` marked `·` for the judgment pass to opt
 in, which is the only place the distinction can actually be made.
 
-**The script is intent, never a cut input.** `review.md` embeds the episode's teleprompter
-and links its planning doc, but cuts derive from the transcript alone — the take diverges
-from the script often enough (ad-libs, reordering, better phrasing found on the day) that
-matching against it would cut real content. What the script buys is the judgment pass:
-telling a flub from a deliberate rewrite, choosing between two fluent takes on which one
-serves the section, and noticing a planned beat that never got said.
+**The script is structural evidence, never sufficient cut authority.** Ad-libs and better
+phrasing must survive, so script mismatch cannot create a deletion. The script may confirm
+that two independently transcribed deliveries map to the same intended beat, but an
+automatic cut still requires transcript repetition or disagreement plus a verified source
+pause. `review.md` also embeds the teleprompter for editorial judgment.
 
 **The detectors are deliberately conservative.** They catch what is mechanically visible.
 A flubbed line retried with *different wording* shares no n-gram and carries no reset
@@ -123,6 +122,9 @@ an auto-cut sound like one.
 | `section_gap` | 2.00s | only longer internal gaps should auto-cut as unmistakable dead air |
 | `pad_head` | 0.12s | word onsets are clipped |
 | `pad_tail` | 0.20s | trailing sibilants are clipped |
+| `cross_transcript_min_delta` | 1.00s | ordinary timestamp jitter is being mistaken for separate deliveries |
+| `cross_transcript_min_silence` | 0.60s | short performance pauses are being mistaken for restart boundaries |
+| `cross_transcript_script_score` | 0.70 | loose script matches are producing concealed-retry candidates |
 | `retake_ngram` | 4 | retake cuts fire on ordinary repeated phrasing |
 | `retake_window` | 35s | lower it if distant repeats pair up wrongly |
 | `retake_min_match_far` | 6 | raise it to push more distant retakes into the disabled tier |

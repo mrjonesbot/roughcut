@@ -30,6 +30,7 @@ STOPWORDS = set('a an and the to of in is it that this you your i we they for on
 SEMANTIC_REASONS = frozenset({
     'retake', 'reset', 'false_start', 'filler', 'alignment_reset',
     'near_retake', 'consensus_reset', 'performance_gap', 'short_island',
+    'cross_transcript_retry',
     'script_retake',
     'semantic_retake',
     'retake_bridge',
@@ -468,6 +469,82 @@ def detect_consensus_gap_reset(primary, alternate, c):
     return cuts
 
 
+def detect_cross_transcript_retries(primary, alternate, silences, script_text, c):
+    """Recover retries when each ASR pass selects a different delivery.
+
+    Whisper can turn attempt/pause/restart into one fluent transcript, with one pass
+    timestamping the shared phrase on the abandoned attempt and another on the clean
+    take. Require a unique shared phrase, material timestamp disagreement, verified
+    source silence between the placements, and both surrounding deliveries mapping to
+    the same script beat. No single signal is allowed to create this cut.
+    """
+    if not script_text:
+        return []
+    n = c['cross_transcript_ngram']
+    p_tokens = [common.normalize(w['w']) for w in primary]
+    a_tokens = [common.normalize(w['w']) for w in alternate]
+
+    def grams(tokens):
+        found = {}
+        for i in range(len(tokens) - n + 1):
+            gram = tuple(tokens[i:i + n])
+            if all(gram) and not all(x in STOPWORDS for x in gram):
+                found.setdefault(gram, []).append(i)
+        return found
+
+    def sentence(words, at):
+        start = sentence_start(words, at, 0)
+        end = at
+        while end + 1 < len(words) and not words[end]['w'].rstrip().endswith(SENTENCE_END):
+            end += 1
+        return start, end
+
+    candidates = {}
+    p_grams, a_grams = grams(p_tokens), grams(a_tokens)
+    for gram in set(p_grams) & set(a_grams):
+        # Ambiguous phrases repeated within a pass belong to the normal retake
+        # detector; cross-pass disagreement is safe only when each pass chose once.
+        if len(p_grams[gram]) != 1 or len(a_grams[gram]) != 1:
+            continue
+        pi, ai = p_grams[gram][0], a_grams[gram][0]
+        p_time, a_time = primary[pi]['start'], alternate[ai]['start']
+        delta = abs(p_time - a_time)
+        if not c['cross_transcript_min_delta'] <= delta <= c['cross_transcript_max_delta']:
+            continue
+        early_words, early_i, late_words, late_i = (
+            (primary, pi, alternate, ai) if p_time < a_time
+            else (alternate, ai, primary, pi))
+        early_start_i, early_end_i = sentence(early_words, early_i)
+        late_start_i, late_end_i = sentence(late_words, late_i)
+        early_start = early_words[early_start_i]['start']
+        late_start = late_words[late_start_i]['start']
+        late_anchor = late_words[late_i]['start']
+        evidence = [(a, b) for a, b in silences
+                    if b - a >= c['cross_transcript_min_silence']
+                    and a > early_start and b <= late_anchor]
+        if not evidence or late_start - early_start < c['script_retake_min_cut']:
+            continue
+        left = best_script_beat(text_of(early_words[early_start_i:early_end_i + 1]),
+                                script_text, c)
+        right = best_script_beat(text_of(late_words[late_start_i:late_end_i + 1]),
+                                 script_text, c)
+        if not (left and right and left[1] == right[1]
+                and left[0] >= c['cross_transcript_script_score']
+                and right[0] >= c['cross_transcript_script_score']):
+            continue
+        end = late_start - c['pad_head']
+        key = (round(early_start, 2), round(end, 2))
+        candidates[key] = dict(
+            reason='cross_transcript_retry', start=early_start, end=end,
+            confidence='high', text=text_of(early_words[early_start_i:early_end_i + 1]),
+            take_a=[early_start, end],
+            take_b=[late_start, late_words[late_end_i]['end']],
+            transcript_delta=round(delta, 3), script_beat=left[1],
+            note=('independent transcripts place the same scripted phrase %.2fs apart; '
+                  'source silence confirms an attempt/restart boundary' % delta))
+    return sorted(candidates.values(), key=lambda x: (x['start'], x['end']))
+
+
 def detect_performance_gaps(primary, alternate, c):
     """Remove long between-take handling gaps while preserving omitted speech."""
     slate = set(c['performance_slate_words'])
@@ -859,6 +936,8 @@ def detect(doc, cfg_cut, audio_silences=None, script_text=None):
         # reset. This restores genuine collapsed retries without allowing a single
         # bad alignment to over-cut clean speech.
         cuts += consensus_alignment_resets(primary_alignment, alternate_alignment)
+        cuts += detect_cross_transcript_retries(
+            words, alternate_words, audio_silences, script_text, cfg_cut)
     cuts += detect_filler(runs, fillers, cfg_cut)
     cuts += detect_reset(words, runs, cfg_cut)
     cuts += detect_retake(words, runs, cfg_cut)

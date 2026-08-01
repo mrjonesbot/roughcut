@@ -29,6 +29,7 @@ REASON_COLORS = {
     'alignment_reset': 'Red',
     'near_retake': 'Red',
     'consensus_reset': 'Red',
+    'cross_transcript_retry': 'Red',
     'performance_gap': 'Red',
     'short_island': 'Red',
     'script_retake': 'Red',

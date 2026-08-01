@@ -44,6 +44,26 @@ class RoughcutTests(unittest.TestCase):
         cuts = analyze.detect_retake(words, analyze.build_runs(words, .55), cfg)
         self.assertAlmostEqual(cuts[0]['end'], 1.88)
 
+    def test_cross_transcript_retry_requires_time_silence_and_same_script_beat(self):
+        def words(start):
+            tokens = ['We', 'will', 'walk', 'you', 'through', 'the', 'numbers.']
+            return [{'i': i, 'w': token, 'start': start + i * .2,
+                     'end': start + i * .2 + .1, 'score': .9}
+                    for i, token in enumerate(tokens)]
+        cfg = {'cross_transcript_ngram': 5, 'cross_transcript_min_delta': 1,
+               'cross_transcript_max_delta': 8, 'cross_transcript_min_silence': .6,
+               'cross_transcript_script_score': .7, 'script_retake_min_cut': .75,
+               'script_retake_min_content_words': 4,
+               'script_guard_min_common_words': 3, 'pad_head': .12}
+        cuts = analyze.detect_cross_transcript_retries(
+            words(10), words(13), [(11.5, 12.8)],
+            'We will walk you through the numbers.', cfg)
+        self.assertEqual(len(cuts), 1)
+        self.assertAlmostEqual(cuts[0]['end'], 12.88)
+        self.assertEqual(cuts[0]['script_beat'], 0)
+        self.assertEqual(analyze.detect_cross_transcript_retries(
+            words(10), words(13), [], 'We will walk you through the numbers.', cfg), [])
+
     def test_residue_fusion_is_shadow_only_and_honors_protection(self):
         alignment = {'units': [
             {'id': 0, 'start': 1, 'end': 3, 'complete': False, 'asr_score': .6},
