@@ -16,6 +16,7 @@ import build_evidence
 import common
 import promote_candidate
 import regression
+import render_pacing
 import residue_analysis
 import script_alignment
 import take_scoring
@@ -24,6 +25,22 @@ import visual_evidence
 
 
 class RoughcutTests(unittest.TestCase):
+    def test_strong_pacing_suggestions_leave_words_and_short_pauses_untouched(self):
+        words = [
+            {'w': 'first.', 'start': 0, 'end': 1},
+            {'w': 'second.', 'start': 2.2, 'end': 3},
+            {'w': 'unfinished', 'start': 3.8, 'end': 4.4},
+            {'w': 'thought.', 'start': 5.8, 'end': 6.2},
+        ]
+        found = render_pacing.strong_suggestions(words, 1.1, .3)
+        self.assertEqual(len(found), 1)
+        self.assertAlmostEqual(found[0]['start'], 1.15)
+        self.assertAlmostEqual(found[0]['end'], 2.05)
+        kept = render_pacing.kept_segments(7, found)
+        self.assertEqual(len(kept), 2)
+        self.assertAlmostEqual(kept[0][1], 1.15)
+        self.assertAlmostEqual(kept[1][0], 2.05)
+
     def test_near_retake_preserves_words_before_shifted_match_in_keeper(self):
         tokens = ['Most', 'boards', 'start', 'looking', 'for', 'some', 'kind', 'of',
                   'crisis.', 'Most', 'boards', 'start', 'looking', 'after', 'some',

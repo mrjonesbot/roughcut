@@ -61,6 +61,11 @@
     "true_peak_db": -1.5
   },
 
+  "pacing": {
+    "strong_gap_seconds": 1.1,
+    "retained_gap_seconds": 0.3
+  },
+
   "alignment": {
     "alignment_unit_gap": 1.0,
     "alignment_min_score": 0.45,

@@ -69,9 +69,13 @@ def main():
         # This first pass intentionally blocks on visual approval while caching the
         # expensive whole-output transcript and producing the contact sheet.
         run([py, os.path.join(here, 'qa_candidate.py'), vid], allow_qa_block=True)
+        # Preserve the content-safe candidate and also render a strong-only pacing
+        # alternative. Subjective suggestions never enter either output automatically.
+        run([py, os.path.join(here, 'render_pacing.py'), vid])
 
-    print('\nCandidates rendered. Inspect each contact sheet, resolve transcript warnings, '
-          'then rerun qa_candidate.py with explicit approvals before promotion.')
+    print('\nTwo candidates rendered: roughcut-candidate.mp4 is the content-safe 95% edit; '
+          'roughcut-pacing-candidate.mp4 applies strong pacing trims. Compare both, '
+          'inspect the contact sheet, and explicitly approve before promotion.')
 
 
 if __name__ == '__main__':

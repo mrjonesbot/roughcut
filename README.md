@@ -34,6 +34,7 @@ raw/nb-yt-07-v1.MOV
 /usr/bin/python3 roughcut/render_preview.py video-07 [--output episodes/video-07/roughcut.mp4]
 /usr/bin/python3 roughcut/render_preview.py video-07 --candidate
 /usr/bin/python3 roughcut/qa_candidate.py video-07
+/usr/bin/python3 roughcut/render_pacing.py video-07
 # Inspect episodes/video-07/roughcut-data/roughcut-candidate-contact.jpg, then:
 /usr/bin/python3 roughcut/qa_candidate.py video-07 --reuse-transcript --visual-approved \
   --acknowledge-warnings  # only when every printed warning is a reviewed false positive
@@ -46,6 +47,10 @@ needed. Existing `video-*` directories are never consulted to decide what footag
 Reviewable MP4s live directly in each episode directory. Manifests, transcripts, evidence,
 caches, audition audio, contact sheets, and QA receipts live in its `roughcut-data/`
 subdirectory; the tool's top-level `roughcut/` directory contains reusable code only.
+Every automated run produces two review videos: `roughcut-candidate.mp4` is the conservative
+95% content edit, while `roughcut-pacing-candidate.mp4` additionally shortens only strong
+pacing gaps. The strong-only report lives at `roughcut-data/pacing-suggestions.json`; neither
+candidate overwrites the other or the approved `roughcut.mp4`.
 `roughcut-evidence.json` is the deterministic, hash-addressed evidence layer joining every
 transcript pass, script beat, audio silence, protected range and detector decision. Visual
 observations use the same schema when that stage is enabled.
