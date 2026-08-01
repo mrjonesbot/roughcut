@@ -68,7 +68,11 @@
     "asr_weight": 0.05,
     "acoustic_weight": 0.08,
     "recency_weight": 0.03,
-    "traversal_max_gap": 2.0
+    "group_max_gap": 1.5,
+    "boundary_pad": 0.12,
+    "residue_min_span": 2.0,
+    "residue_min_incomplete_fraction": 0.25,
+    "residue_min_break_score": 0.40
   },
 
   "cut": {

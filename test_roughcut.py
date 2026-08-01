@@ -37,9 +37,12 @@ class RoughcutTests(unittest.TestCase):
             {'unit_id': 1, 'performance_break_score': .1},
         ]
         cfg = {'complete_bonus': .1, 'asr_weight': .05, 'acoustic_weight': .08,
-               'recency_weight': .03, 'traversal_max_gap': 2}
+               'recency_weight': .03, 'group_max_gap': 1.5,
+               'boundary_pad': .12,
+               'residue_min_span': 2, 'residue_min_incomplete_fraction': .25,
+               'residue_min_break_score': .4}
         result = take_scoring.score(alignment, acoustic, cfg)
-        self.assertEqual(result['keepers'][0]['unit'], 1)
+        self.assertEqual(result['keepers'][0]['unit_ids'], [1])
         self.assertEqual(result['rejected_traversals'][0]['unit_ids'], [0])
 
     def test_acoustic_break_score_rewards_pause_and_live_tail(self):
