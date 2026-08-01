@@ -1,9 +1,9 @@
 {
   "repo": "derived from the directory containing roughcut/",
   "source_dir": "raw",
-  "work_dir": "roughcut",
-  "script_dir": "scripts/scripts",
-  "teleprompter_dir": "scripts/scripts/teleprompter",
+  "work_dir": "deprecated; episode state lives in video-* directories",
+  "script_dir": "scripts",
+  "teleprompter_dir": "scripts",
 
   "whisperx": "~/.buttercut/whisperx",
   "whisper_model": "medium.en",
@@ -15,6 +15,11 @@
     "vad_method": "silero",
     "chunk_size": 8
   },
+  "transcription_consensus": {
+    "enabled": true,
+    "vad_method": "silero",
+    "chunk_size": 15
+  },
 
   "resolve": {
     "project": "nestingbird-yt",
@@ -25,6 +30,7 @@
 
   "audio": {
     "enabled": true,
+    "mono": true,
     "highpass_hz": 70,
     "comb_hum_hz": 800,
     "comb_harmonics": 16,
@@ -91,6 +97,31 @@
     "performance_gap_seconds": 2.0,
     "performance_slate_words": ["good", "okay", "ok"],
     "auto_short_island": 0.35,
+    "script_retake_unit_gap": 1.0,
+    "structural_auto_enable": false,
+    "script_retake_window": 90.0,
+    "script_retake_score": 0.60,
+    "script_retake_min_common_words": 3,
+    "script_retake_anchor_words": 3,
+    "script_retake_anchor_span": 5,
+    "script_retake_min_anchor_words": 2,
+    "script_retake_min_content_words": 4,
+    "script_retake_min_cut": 0.75,
+    "script_guard_min_common_words": 3,
+    "script_guard_score": 0.52,
+    "semantic_retake_unit_gap": 1.0,
+    "semantic_retake_window": 40.0,
+    "semantic_retake_score": 0.58,
+    "semantic_retake_min_words": 4,
+    "semantic_retake_min_common_words": 3,
+    "semantic_retake_anchor_words": 4,
+    "fragment_retry_gap": 0.8,
+    "fragment_retry_max_words": 5,
+    "fragment_retry_min_keeper_words": 4,
+    "fragment_retry_min_common_words": 2,
+    "retake_bridge_max_seconds": 12.0,
+    "retake_bridge_min_words": 3,
+    "retake_bridge_auto_enable": false,
     "visual_guard_min_silence": 0.40,
     "visual_tail_hold": 0.20,
     "visual_head_hold": 0.12,

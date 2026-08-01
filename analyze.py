@@ -16,6 +16,7 @@ why review.md prints the full transcript rather than just a cut list.
 """
 
 import argparse
+import difflib
 import os
 import re
 import subprocess
@@ -29,6 +30,9 @@ STOPWORDS = set('a an and the to of in is it that this you your i we they for on
 SEMANTIC_REASONS = frozenset({
     'retake', 'reset', 'false_start', 'filler', 'alignment_reset',
     'near_retake', 'consensus_reset', 'performance_gap', 'short_island',
+    'script_retake',
+    'semantic_retake',
+    'retake_bridge',
 })
 
 
@@ -69,6 +73,204 @@ def words_in(words, a, b):
 
 def text_of(ws):
     return ' '.join(w['w'].strip() for w in ws).strip()
+
+
+def content_tokens(text):
+    return [common.normalize(x) for x in re.findall(r"[A-Za-z0-9']+", text)
+            if common.normalize(x) and common.normalize(x) not in STOPWORDS]
+
+
+def speech_units(words, gap=1.0, min_content=3):
+    """Sentence-like delivery units retaining timestamps for script alignment."""
+    units, cur = [], []
+    for word in words:
+        if cur and word['start'] - cur[-1]['end'] >= gap:
+            units.append(cur)
+            cur = []
+        cur.append(word)
+        if word['w'].rstrip().endswith(SENTENCE_END):
+            units.append(cur)
+            cur = []
+    if cur:
+        units.append(cur)
+    return [u for u in units if len(content_tokens(text_of(u))) >= min_content]
+
+
+def detect_fragment_retries(words, c):
+    """Short incomplete thought followed by a fuller delivery with shared content."""
+    units = speech_units(words, c['fragment_retry_gap'], min_content=1)
+    cuts = []
+    for first, second in zip(units, units[1:]):
+        a, b = content_tokens(text_of(first)), content_tokens(text_of(second))
+        if not (1 <= len(a) <= c['fragment_retry_max_words'] and
+                len(b) >= c['fragment_retry_min_keeper_words']):
+            continue
+        shared = len(set(a) & set(b))
+        if shared < c['fragment_retry_min_common_words']:
+            continue
+        # Complete short sentences may intentionally introduce the next sentence.
+        # A fragment has no terminal punctuation or explicitly trails off.
+        raw = text_of(first).rstrip()
+        if raw.endswith(('.', '!', '?')) and not raw.endswith('...'):
+            continue
+        cuts.append(dict(
+            reason='semantic_retake', start=first[0]['start'],
+            end=second[0]['start'] - c['pad_head'], confidence='high',
+            enabled=c.get('structural_auto_enable', False), text=raw,
+            note='incomplete fragment followed by fuller delivery sharing content'))
+    return cuts
+
+
+def detect_script_retakes(words, script_text, c):
+    """Group reworded deliveries mapping to the same teleprompter beat."""
+    if not script_text:
+        return []
+    beats = [x.strip() for x in re.split(r'(?<=[.!?])\s+|\n\s*\n', script_text)
+             if len(content_tokens(x)) >= c['script_retake_min_content_words']]
+    beat_tokens = [content_tokens(x) for x in beats]
+    mapped = []
+    for unit in speech_units(words, c['script_retake_unit_gap']):
+        ut = content_tokens(text_of(unit))
+        best = None
+        for bi, bt in enumerate(beat_tokens):
+            shared = len(set(ut) & set(bt))
+            if shared < c['script_retake_min_common_words']:
+                continue
+            # Both deliveries must reopen the same beat, not merely cover two
+            # different halves of a long scripted sentence that ASR split apart.
+            anchor = len(set(ut[:c['script_retake_anchor_words']]) &
+                         set(bt[:c['script_retake_anchor_span']]))
+            if anchor < c['script_retake_min_anchor_words']:
+                continue
+            seq = difflib.SequenceMatcher(None, ut, bt).ratio()
+            coverage = shared / float(max(1, min(len(set(ut)), len(set(bt)))))
+            score = .65 * seq + .35 * coverage
+            if best is None or score > best[0]:
+                best = (score, bi)
+        if best and best[0] >= c['script_retake_score']:
+            mapped.append(dict(score=best[0], beat=best[1], unit=unit))
+
+    by_beat = {}
+    for hit in mapped:
+        by_beat.setdefault(hit['beat'], []).append(hit)
+    cuts = []
+    for beat, hits in by_beat.items():
+        hits.sort(key=lambda x: x['unit'][0]['start'])
+        clusters = []
+        for hit in hits:
+            if not clusters or hit['unit'][0]['start'] - clusters[-1][-1]['unit'][0]['start'] > c['script_retake_window']:
+                clusters.append([hit])
+            else:
+                clusters[-1].append(hit)
+        for cluster in clusters:
+            if len(cluster) < 2:
+                continue
+            first, keeper = cluster[0], cluster[-1]
+            cuts.append(dict(
+                reason='script_retake', start=first['unit'][0]['start'],
+                end=keeper['unit'][0]['start'] - c['pad_head'],
+                confidence='high', text=text_of(first['unit']),
+                enabled=c.get('structural_auto_enable', False),
+                script_beat=beat, match_score=round(first['score'], 3),
+                note='multiple deliveries map to teleprompter beat; keep final complete take'))
+    cuts = sorted((x for x in cuts
+                   if x['end'] - x['start'] >= c['script_retake_min_cut']),
+                  key=lambda x: (x['start'], x['end']))
+    # Adjacent script beats commonly describe the same abandoned section. Once an
+    # earlier beat has identified its restart, a later overlapping hypothesis must
+    # not extend the removal into the clean keeper.
+    non_overlapping = []
+    for cut in cuts:
+        if non_overlapping and cut['start'] < non_overlapping[-1]['end']:
+            continue
+        non_overlapping.append(cut)
+    return non_overlapping
+
+
+def script_beats(script_text, min_words=4):
+    return [x.strip() for x in re.split(r'(?<=[.!?])\s+|\n\s*\n', script_text or '')
+            if len(content_tokens(x)) >= min_words]
+
+
+def best_script_beat(text, script_text, c):
+    tokens = content_tokens(text)
+    best = None
+    for i, beat in enumerate(script_beats(script_text, c['script_retake_min_content_words'])):
+        bt = content_tokens(beat)
+        shared = len(set(tokens) & set(bt))
+        if shared < c['script_guard_min_common_words']:
+            continue
+        seq = difflib.SequenceMatcher(None, tokens, bt).ratio()
+        coverage = shared / float(max(1, min(len(set(tokens)), len(set(bt)))))
+        score = .65 * seq + .35 * coverage
+        if best is None or score > best[0]:
+            best = (score, i)
+    return best
+
+
+def apply_script_intent_guards(cuts, words, script_text, c):
+    """Protect intentional parallel wording assigned to different script beats."""
+    if not script_text:
+        return
+    for cut in cuts:
+        if cut['reason'] != 'retake' or not cut.get('enabled', True) or not cut.get('take_b'):
+            continue
+        a0, a1 = cut.get('take_a', [cut['start'], cut['end']])
+        b0, b1 = cut['take_b']
+        left = text_of([w for w in words if w['start'] >= a0 and w['end'] <= a1])
+        right = text_of([w for w in words if w['start'] >= b0 and w['end'] <= b1])
+        first = best_script_beat(left, script_text, c)
+        second = best_script_beat(right, script_text, c)
+        if (first and second and first[0] >= c['script_guard_score']
+                and second[0] >= c['script_guard_score'] and first[1] != second[1]):
+            cut['enabled'] = False
+            cut['note'] = (cut.get('note') or '') + \
+                ' [disabled: repetitions map to different teleprompter beats]'
+
+
+def detect_semantic_retakes(words, c):
+    """Nearby reworded retries sharing an opening concept and content."""
+    units = speech_units(words, c['semantic_retake_unit_gap'])
+    cuts = []
+    for i, first in enumerate(units):
+        a = content_tokens(text_of(first))
+        if len(a) < c['semantic_retake_min_words']:
+            continue
+        best = None
+        for second in units[i + 1:]:
+            gap = second[0]['start'] - first[0]['start']
+            if gap > c['semantic_retake_window']:
+                break
+            b = content_tokens(text_of(second))
+            if len(b) < c['semantic_retake_min_words']:
+                continue
+            shared = len(set(a) & set(b))
+            anchor = len(set(a[:c['semantic_retake_anchor_words']]) &
+                         set(b[:c['semantic_retake_anchor_words']]))
+            if shared < c['semantic_retake_min_common_words'] or anchor < 1:
+                continue
+            seq = difflib.SequenceMatcher(None, a, b).ratio()
+            overlap = shared / float(max(1, min(len(set(a)), len(set(b)))))
+            score = .55 * seq + .45 * overlap
+            # In a retry cluster the last qualifying delivery is the keeper; the
+            # most textually similar one may itself be another abandoned attempt.
+            if score >= c['semantic_retake_score']:
+                best = (score, second)
+        if best:
+            score, keeper = best
+            cuts.append(dict(
+                reason='semantic_retake', start=first[0]['start'],
+                end=keeper[0]['start'] - c['pad_head'], confidence='medium',
+                enabled=c.get('structural_auto_enable', False),
+                text=text_of(first), match_score=round(score, 3),
+                note='nearby reworded delivery shares opening concept; keep later take'))
+    cuts.sort(key=lambda x: (x['start'], x['end']))
+    out = []
+    for cut in cuts:
+        if out and cut['start'] < out[-1]['end']:
+            continue
+        out.append(cut)
+    return out
 
 
 def phrase_match(tokens, phrase_tokens, at):
@@ -280,6 +482,27 @@ def detect_short_islands(words, cuts, c):
     return out
 
 
+def detect_retake_bridges(words, cuts, c):
+    """Close short spoken islands bracketed by confirmed abandoned attempts."""
+    semantic = common.merge_regions([
+        common.cut_region(x) for x in cuts
+        if x.get('enabled', True) and x['reason'] in SEMANTIC_REASONS
+        and x['reason'] not in ('retake_bridge', 'filler')])
+    out = []
+    for (_, left), (right, _) in zip(semantic, semantic[1:]):
+        if right - left > c['retake_bridge_max_seconds']:
+            continue
+        spoken = [w for w in words if w['start'] >= left and w['end'] <= right]
+        if len(spoken) < c['retake_bridge_min_words']:
+            continue
+        out.append(dict(
+            reason='retake_bridge', start=left, end=right,
+            confidence='low', enabled=c.get('retake_bridge_auto_enable', False),
+            text=text_of(spoken),
+            note='spoken island bracketed by independently detected retake regions'))
+    return out
+
+
 def apply_visual_guards(cuts, silences, c):
     """Tighten cut boundaries inside verified silence to avoid facial tics."""
     for cut in cuts:
@@ -373,6 +596,11 @@ def detect_reset(words, runs, c):
         pt = [common.normalize(t) for t in phrase.split()]
         for i in range(len(tokens) - len(pt) + 1):
             if not phrase_match(tokens, pt, i):
+                continue
+            # "take three" is a slate only when spoken as the start of a run.
+            # In ordinary content ("your rules take three board members") it is
+            # not a reset and must never delete the sentence.
+            if phrase in ('take two', 'take three') and words[i]['i'] not in run_start_idx:
                 continue
             if strength == 'weak' and words[i]['i'] not in run_start_idx:
                 continue
@@ -573,7 +801,7 @@ def carry_overrides(old, fresh):
     return manual + fresh, applied, orphaned
 
 
-def detect(doc, cfg_cut, audio_silences=None):
+def detect(doc, cfg_cut, audio_silences=None, script_text=None):
     words, duration = doc['words'], doc['duration']
     runs = build_runs(words, cfg_cut['min_gap'])
     if audio_silences is None:
@@ -606,6 +834,10 @@ def detect(doc, cfg_cut, audio_silences=None):
     cuts += detect_reset(words, runs, cfg_cut)
     cuts += detect_retake(words, runs, cfg_cut)
     cuts += detect_false_start(runs, cfg_cut)
+    cuts += detect_script_retakes(words, script_text, cfg_cut)
+    cuts += detect_semantic_retakes(words, cfg_cut)
+    cuts += detect_fragment_retries(words, cfg_cut)
+    apply_script_intent_guards(cuts, words, script_text, cfg_cut)
 
     alternate = alternate_words
     if alternate:
@@ -616,10 +848,26 @@ def detect(doc, cfg_cut, audio_silences=None):
                      + detect_near_retake(alternate, cfg_cut)
                      + detect_consensus_gap_reset(words, alternate, cfg_cut)
                      + detect_performance_gaps(words, alternate, cfg_cut))
+        secondary += detect_fragment_retries(alternate, cfg_cut)
+        apply_script_intent_guards(secondary, alternate, script_text, cfg_cut)
         for cut in secondary:
             cut['note'] = 'independent transcript: ' + (cut.get('note') or '')
         cuts += secondary
 
+    for consensus in doc.get('consensus_words') or []:
+        consensus_runs = build_runs(consensus, cfg_cut['min_gap'])
+        extra = (detect_reset(consensus, consensus_runs, cfg_cut)
+                 + detect_retake(consensus, consensus_runs, cfg_cut)
+                 + detect_false_start(consensus_runs, cfg_cut)
+                 + detect_near_retake(consensus, cfg_cut)
+                 + detect_consensus_gap_reset(words, consensus, cfg_cut)
+                 + detect_fragment_retries(consensus, cfg_cut))
+        apply_script_intent_guards(extra, consensus, script_text, cfg_cut)
+        for cut in extra:
+            cut['note'] = 'third consensus transcript: ' + (cut.get('note') or '')
+        cuts += extra
+
+    cuts += detect_retake_bridges(words, cuts, cfg_cut)
     apply_visual_guards(cuts, audio_silences, cfg_cut)
     cuts += detect_short_islands(words, cuts, cfg_cut)
 
@@ -856,7 +1104,12 @@ def main():
                 '  --review-only  just refresh review.md from it')
 
         audio_silences = source_silences(words_doc['source'], cfg_cut)
-        cuts = detect(words_doc, cfg_cut, audio_silences)
+        found_script = common.find_scripts(cfg, args.id).get('teleprompter')
+        script_text = None
+        if found_script:
+            with open(found_script) as f:
+                script_text = f.read()
+        cuts = detect(words_doc, cfg_cut, audio_silences, script_text)
         protected = []
         if os.path.exists(cuts_path):
             previous = common.read_json(cuts_path)

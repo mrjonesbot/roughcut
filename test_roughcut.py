@@ -12,9 +12,27 @@ sys.path.insert(0, os.path.dirname(__file__))
 import analyze
 import common
 import promote_candidate
+import regression
 
 
 class RoughcutTests(unittest.TestCase):
+    def test_region_subtraction(self):
+        self.assertEqual(regression.subtract([(0, 10)], [(2, 4), (6, 12)]),
+                         [(0, 2), (4, 6)])
+
+    def test_regression_excludes_editorial_and_hard_fails_must_survive(self):
+        baseline = {
+            'must_remove': [
+                {'range': [0, 10], 'kind': 'detectable', 'label': 'retry'},
+                {'range': [20, 22], 'kind': 'editorial', 'label': 'preference'},
+            ],
+            'must_survive': [{'range': [30, 35], 'label': 'clean'}],
+        }
+        result = regression.evaluate(baseline, [(0, 9.5), (31, 32)], [(31, 32)])
+        self.assertEqual((result['caught_ranges'], result['total_ranges']), (1, 1))
+        self.assertEqual(result['editorial_count'], 1)
+        self.assertEqual(len(result['violations']), 1)
+
     def test_visual_guard_is_idempotent(self):
         cuts = [{'reason': 'manual', 'start': 1.5, 'end': 3.5,
                  'enabled': True, 'note': 'reviewed'}]
@@ -101,6 +119,39 @@ class RoughcutTests(unittest.TestCase):
         cfg = {'auto_short_island': .35}
         words = [{'w': 'word', 'start': 1.1, 'end': 1.2}]
         self.assertEqual(analyze.detect_short_islands(words, cuts, cfg), [])
+
+    def test_take_three_inside_sentence_is_not_a_slate(self):
+        words = [
+            {'i': 0, 'w': 'Your', 'start': 0, 'end': .2},
+            {'i': 1, 'w': 'rules', 'start': .2, 'end': .4},
+            {'i': 2, 'w': 'take', 'start': .4, 'end': .6},
+            {'i': 3, 'w': 'three', 'start': .6, 'end': .8},
+            {'i': 4, 'w': 'members.', 'start': .8, 'end': 1.1},
+        ]
+        cfg = {'reset_phrases_strong': ['take three'],
+               'reset_phrases_weak': [], 'pad_tail': .2}
+        self.assertEqual(analyze.detect_reset(words, [words], cfg), [])
+
+    def test_script_retake_groups_reworded_attempts(self):
+        texts = [('The grass was completely overgrown because', 0),
+                 ('The grass was completely overgrown before anyone returned.', 8)]
+        words, wi = [], 0
+        for body, start in texts:
+            for n, token in enumerate(body.split()):
+                words.append({'i': wi, 'w': token, 'start': start + n * .2,
+                              'end': start + n * .2 + .15})
+                wi += 1
+        cfg = {'script_retake_min_content_words': 4,
+               'script_retake_min_common_words': 3, 'script_retake_score': .55,
+               'script_retake_anchor_words': 3, 'script_retake_anchor_span': 5,
+               'script_retake_min_anchor_words': 2,
+               'script_retake_unit_gap': 1, 'script_retake_window': 20,
+               'script_retake_min_cut': .75, 'pad_head': .12}
+        cfg['structural_auto_enable'] = True
+        cuts = analyze.detect_script_retakes(
+            words, 'The grass was completely overgrown before anyone returned.', cfg)
+        self.assertEqual(len(cuts), 1)
+        self.assertAlmostEqual(cuts[0]['end'], 7.88)
 
 
 if __name__ == '__main__':

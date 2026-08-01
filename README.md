@@ -7,10 +7,10 @@ Stops at an editable Resolve timeline. Graphics, captions and export stay where 
 ```
 raw/nb-yt-07-v1.MOV
    │  transcribe.py     WhisperX, word-level
-   ├─→ roughcut/video-07/words.json
+   ├─→ video-07/words.json
    │  analyze.py        silence · filler · reset · retake · false start
-   ├─→ roughcut/video-07/cuts.json     ← source of truth
-   ├─→ roughcut/video-07/review.md     ← what the judgment pass reads
+   ├─→ video-07/cuts.json     ← source of truth
+   ├─→ video-07/review.md     ← what the judgment pass reads
    │  build_timeline.py  Resolve API
    └─→ timeline "nb-yt-07-roughcut", marker at every splice
 ```
@@ -36,6 +36,10 @@ raw/nb-yt-07-v1.MOV
 `run_pipeline.py` discovers footage from the project root's `raw/` directory. It derives
 the episode id from the filename and creates the matching `video-*` output directory when
 needed. Existing `video-*` directories are never consulted to decide what footage exists.
+All episode manifests and transcription checkpoints are written into that output directory;
+the `roughcut/` directory contains only the reusable scripts and tests.
+Written scripts are discovered recursively from the sibling `scripts/` directory
+(`roughcut/../scripts/`), without treating its internal folder layout as part of the API.
 
 The accepted `roughcut.mp4` is now promotion-gated. The QA receipt is tied to hashes of
 both the rendered candidate and `cuts.json`, so a later render or edit invalidates approval.
@@ -137,7 +141,7 @@ speech, teleprompter resets and coughs that the transcript itself never exposes.
 long deliveries are never cut merely for having a long timestamp.
 
 `render_preview.py` also applies a deterministic dialogue-finishing approximation for review
-files: high-pass filtering, FFT background reduction, wider-dynamics leveling, +2 dB output
+files: mono downmix, high-pass filtering, FFT background reduction, wider-dynamics leveling, +2 dB output
 gain and -14 LUFS / -1.5 dBTP delivery normalization. These are FFmpeg equivalents, not
 Resolve's proprietary AI Voice Isolation and Dialogue Leveler; use the native effects on the
 Resolve timeline for the final master when an exact match is required.
@@ -147,6 +151,7 @@ The audio config can also remove a stable electronic comb with narrow harmonic n
 the number and width of harmonics controlled separately so nearby voice content is preserved.
 After leveling, a gentle downward expander suppresses the exposed mic noise in the retained
 head/tail padding at edits; its threshold, range, attack and release live in `audio` config.
+Set `audio.mono` to `false` only for footage whose stereo separation is intentional.
 
 Frame math is `round(t × 30000/1001)` against the clip's own frame space. `endFrame` in a
 Resolve `clipInfo` is **inclusive**. `build_timeline.py` prints a frame check comparing the

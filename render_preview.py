@@ -26,8 +26,9 @@ def audio_graph(segments, audio_cfg):
         outputs.append('[%s]' % out)
     graph = split + ';'.join(trims) + ';' + ''.join(outputs) + \
         'concat=n=%d:v=0:a=1[acat]' % len(segments)
+    downmix = 'aformat=channel_layouts=mono,' if audio_cfg.get('mono', True) else ''
     if not audio_cfg.get('enabled', True):
-        return graph + ';[acat]anull[a]'
+        return graph + ';[acat]%sanull[a]' % downmix
     comb = ''.join('bandreject=f=%d:t=h:w=%s,' %
                    (audio_cfg['comb_hum_hz'] * n, audio_cfg['comb_width_hz'])
                    for n in range(1, audio_cfg.get('comb_harmonics', 0) + 1))
@@ -41,7 +42,7 @@ def audio_graph(segments, audio_cfg):
         'volume=%(output_gain_db)sdB,'
         'loudnorm=I=%(target_lufs)s:LRA=11:TP=%(true_peak_db)s'
     ) % audio_cfg
-    return graph + ';[acat]%s[a]' % finishing
+    return graph + ';[acat]%s%s[a]' % (downmix, finishing)
 
 
 def main():
@@ -73,7 +74,7 @@ def main():
         '-filter_complex', graph, '-map', '[v]', '-map', '[a]',
         '-c:v', 'libx264', '-preset', 'fast', '-crf', str(args.crf),
         '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
-        '-ar', '48000',
+        '-ar', '48000', '-ac', '1' if cfg.get('audio', {}).get('mono', True) else '2',
         '-movflags', '+faststart', output,
     ]
     print('%d segments -> %s' % (len(segments), os.path.relpath(output, cfg['repo'])), flush=True)

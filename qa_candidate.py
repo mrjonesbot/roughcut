@@ -124,6 +124,8 @@ def main():
         errors.append('candidate is not 1920x1080 video')
     if not audio:
         errors.append('candidate has no audio stream')
+    elif cfg.get('audio', {}).get('mono', True) and audio.get('channels') != 1:
+        errors.append('candidate audio is not mono')
     if not words:
         errors.append('candidate produced no aligned transcript')
 

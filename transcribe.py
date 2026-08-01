@@ -29,6 +29,7 @@ def extract_audio(source, wav):
 
 
 def run_whisperx(cfg, wav, outdir, extra=None):
+    os.makedirs(outdir, exist_ok=True)
     binary = os.path.expanduser(cfg['whisperx'])
     cmd = [
         binary, wav,
@@ -131,10 +132,18 @@ def main():
 
     print('Transcribing with WhisperX (%s, %s)…'
           % (cfg['whisper_model'], cfg['whisper_device']), flush=True)
-    produced = run_whisperx(cfg, wav, out)
-    words = flatten(common.read_json(produced))
+    primary_cache = os.path.join(out, 'roughcut-primary-words.json')
+    if os.path.exists(primary_cache) and not args.force:
+        words = common.read_json(primary_cache)['words']
+        print('Reusing completed primary pass (%d words)…' % len(words), flush=True)
+        produced = None
+    else:
+        produced = run_whisperx(cfg, wav, out)
+        words = flatten(common.read_json(produced))
+        common.write_json(primary_cache, {'source': source, 'words': words})
 
     alternate_words = []
+    consensus_words = []
     secondary = cfg.get('transcription_secondary', {})
     if secondary.get('enabled', False):
         print('Transcribing independent QA pass (%s VAD, %ss chunks)…'
@@ -147,6 +156,17 @@ def main():
         ])
         alternate_words = flatten(common.read_json(produced))
 
+    consensus = cfg.get('transcription_consensus', {})
+    if consensus.get('enabled', False):
+        print('Transcribing third consensus pass (%ss chunks)…'
+              % consensus['chunk_size'], flush=True)
+        produced = run_whisperx(cfg, wav, out, [
+            '--model_cache_only', 'True', '--vad_method', consensus['vad_method'],
+            '--chunk_size', str(consensus['chunk_size']),
+            '--condition_on_previous_text', 'False',
+        ])
+        consensus_words.append(flatten(common.read_json(produced)))
+
     common.write_json(words_path, {
         'id': args.id,
         'source': source,
@@ -157,10 +177,13 @@ def main():
         'model': cfg['whisper_model'],
         'words': words,
         'alternate_words': alternate_words,
+        'consensus_words': consensus_words,
     })
 
-    os.remove(wav)
-    os.remove(produced)
+    if os.path.exists(wav):
+        os.remove(wav)
+    if produced and os.path.exists(produced):
+        os.remove(produced)
     print('wrote %s — %d primary / %d alternate words, %s of speech'
           % (os.path.relpath(words_path, cfg['repo']), len(words),
              len(alternate_words),

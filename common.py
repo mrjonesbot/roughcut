@@ -31,6 +31,9 @@ REASON_COLORS = {
     'consensus_reset': 'Red',
     'performance_gap': 'Red',
     'short_island': 'Red',
+    'script_retake': 'Red',
+    'semantic_retake': 'Red',
+    'retake_bridge': 'Red',
     'manual': 'Purple',
 }
 
@@ -66,7 +69,9 @@ def discover_sources(cfg):
 
 
 def work_dir(cfg, vid, create=False):
-    d = os.path.join(cfg['repo'], cfg['work_dir'], vid)
+    # Episode state belongs beside the episode output, never inside the tool's
+    # source directory. roughcut/ contains code only; video-* is created on demand.
+    d = os.path.join(cfg['repo'], vid)
     if create:
         os.makedirs(d, exist_ok=True)
     return d
@@ -132,7 +137,12 @@ def find_scripts(cfg, vid):
 
     def first(directory, patterns):
         for pat in patterns:
-            hits = sorted(glob.glob(os.path.join(cfg['repo'], directory, pat)))
+            # scripts/ is a sibling repository/root. Search below it so its own
+            # internal organization (currently scripts/teleprompter) is not part of
+            # roughcut's public path contract.
+            hits = sorted(glob.glob(os.path.join(cfg['repo'], directory, '**', pat),
+                                    recursive=True))
+            hits = [p for p in hits if '_archive' not in os.path.normpath(p).split(os.sep)]
             if hits:
                 return hits[0]
         return None

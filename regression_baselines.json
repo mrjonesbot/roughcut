@@ -1,0 +1,52 @@
+{
+  "video-03": {
+    "role": "tuning_gold",
+    "approved_sha256": "9b22be09a72bfe011839e8b6c1e331ded97308cdb2de6093a46ecdede80de2e5",
+    "approved_cuts": "roughcut-approved-cuts.json",
+    "must_remove": [
+      {"range": [74.498, 87.077], "kind": "detectable", "label": "nonverbal setup"},
+      {"range": [125.751, 129.045], "kind": "detectable", "label": "abandoned sentence start"},
+      {"range": [142.616, 144.846], "kind": "detectable", "label": "concealed retry"},
+      {"range": [169.025, 203.577], "kind": "detectable", "label": "reworded abandoned attempts"},
+      {"range": [230.517, 250.670], "kind": "detectable", "label": "incomplete section attempts"},
+      {"range": [272.245, 350.592], "kind": "detectable", "label": "repeated maintenance attempts"},
+      {"range": [346.798, 358.724], "kind": "detectable", "label": "duplicate complete sentence"},
+      {"range": [485.501, 491.093], "kind": "detectable", "label": "malformed annual-filings attempt"},
+      {"range": [561.173, 565.142], "kind": "editorial", "label": "requested phrase removal"},
+      {"range": [581.693, 609.664], "kind": "detectable", "label": "abandoned close and handling"}
+    ],
+    "must_survive": [
+      {"range": [253.156, 263.045], "label": "intentional parallel fiduciary wording"}
+    ]
+  },
+  "video-04": {
+    "role": "heldout_partial",
+    "must_remove": [
+      {"range": [198.578, 224.522], "kind": "detectable", "label": "failed scale attempts"}
+    ],
+    "must_survive": [
+      {"range": [187.800, 198.500], "label": "intentional management-company paragraph"},
+      {"range": [224.540, 244.320], "label": "complete final scale take"}
+    ]
+  },
+  "video-05": {
+    "role": "heldout_partial",
+    "must_remove": [
+      {"range": [54.397, 55.364], "kind": "detectable", "label": "abandoned sentence start"},
+      {"range": [111.919, 114.281], "kind": "detectable", "label": "first repeated attempt"},
+      {"range": [165.798, 170.051], "kind": "detectable", "label": "duplicated section heading"},
+      {"range": [238.445, 243.042], "kind": "detectable", "label": "malformed first attempt"}
+    ],
+    "must_survive": []
+  },
+  "video-06a": {
+    "role": "heldout_partial",
+    "must_remove": [
+      {"range": [172.440, 200.044], "kind": "detectable", "label": "failed rules attempts"},
+      {"range": [226.342, 236.189], "kind": "detectable", "label": "state-law restart"},
+      {"range": [244.046, 266.762], "kind": "detectable", "label": "malformed state-law attempt"},
+      {"range": [343.925, 346.756], "kind": "detectable", "label": "first cover-to-cover attempt"}
+    ],
+    "must_survive": []
+  }
+}
