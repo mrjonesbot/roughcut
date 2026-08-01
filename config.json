@@ -191,6 +191,7 @@
     "visual_tail_hold": 0.20,
     "visual_head_hold": 0.12,
     "visual_guard_boundary_slop": 0.05,
+    "visual_guard_onset_slop": 0.10,
 
     "min_segment": 0.15,
     "audit_short_segment": 1.00,

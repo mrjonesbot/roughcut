@@ -146,6 +146,7 @@ The optional CTC witness uses TorchAudio from the same venv and its already-cach
 | `visual_tail_hold` | 0.20s | raise it to retain more neutral pose before a splice |
 | `visual_head_hold` | 0.12s | raise it to retain more pre-roll before the next word |
 | `visual_guard_boundary_slop` | 0.05s | raise only for small boundary disagreement |
+| `visual_guard_onset_slop` | 0.10s | rejected-take syllables leak through before a splice |
 
 After changing any of them, `analyze.py --force` and redo the judgment pass.
 

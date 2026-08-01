@@ -633,7 +633,8 @@ def apply_visual_guards(cuts, silences, c):
             if b - a < c['visual_guard_min_silence']:
                 continue
             slop = c['visual_guard_boundary_slop']
-            if a <= cut['start'] <= b + slop:
+            onset_slop = c.get('visual_guard_onset_slop', slop)
+            if a <= cut['start'] <= b + onset_slop:
                 guarded = a + c['visual_tail_hold']
                 if guarded < cut['start']:
                     cut['start'] = guarded

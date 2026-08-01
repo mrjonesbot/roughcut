@@ -221,6 +221,14 @@ class RoughcutTests(unittest.TestCase):
         once = copy.deepcopy(cuts)
         analyze.apply_visual_guards(cuts, silences, cfg)
         self.assertEqual(cuts, once)
+
+    def test_visual_guard_absorbs_small_rejected_take_onset_leak(self):
+        cuts = [{'reason': 'retake', 'start': 10.68, 'end': 12, 'enabled': True}]
+        cfg = {'visual_guard_min_silence': .4, 'visual_tail_hold': .2,
+               'visual_head_hold': .12, 'visual_guard_boundary_slop': .05,
+               'visual_guard_onset_slop': .1}
+        analyze.apply_visual_guards(cuts, [(9.8, 10.6)], cfg)
+        self.assertAlmostEqual(cuts[0]['start'], 10.0)
         self.assertEqual(cuts[0]['note'].count('[visual silence guard]'), 1)
 
     def test_performance_gap_requires_positive_slate_evidence(self):
