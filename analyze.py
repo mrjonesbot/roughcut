@@ -448,8 +448,19 @@ def detect_near_retake(words, c):
             a, b = tokens[i:i+n], tokens[j:j+n]
             matches = sum(x == y for x, y in zip(a, b))
             if matches == n - 1 and a[0] == b[0] and a[-2:] == b[-2:]:
-                cuts.append(dict(reason='near_retake', start=words[i]['start'],
-                                 end=words[j]['start'] - c['pad_head'],
+                first = sentence_start(words, i, 0)
+                gaps = [(words[k]['start'] - words[k - 1]['end'], k)
+                        for k in range(i + 1, j + 1)]
+                pause, keeper = max(gaps)
+                if pause < c['min_gap']:
+                    keeper = sentence_start(words, j, 0)
+                    if keeper <= first:
+                        continue
+                # The matching window may begin several words into each attempt.
+                # Cutting to words[j] shears those leading keeper words; both
+                # boundaries must resolve to their complete sentence attempts.
+                cuts.append(dict(reason='near_retake', start=words[first]['start'],
+                                 end=words[keeper]['start'] - c['pad_head'],
                                  confidence='high', text=text_of(words[i:i+n]),
                                  note='one-word-variant retry found by independent transcript'))
                 break

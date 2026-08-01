@@ -24,6 +24,18 @@ import visual_evidence
 
 
 class RoughcutTests(unittest.TestCase):
+    def test_near_retake_preserves_words_before_shifted_match_in_keeper(self):
+        tokens = ['Most', 'boards', 'start', 'looking', 'for', 'some', 'kind', 'of',
+                  'crisis.', 'Most', 'boards', 'start', 'looking', 'after', 'some',
+                  'kind', 'of', 'crisis.']
+        words = [{'i': i, 'w': token, 'start': i * .2 + (1 if i >= 9 else 0),
+                  'end': i * .2 + (1 if i >= 9 else 0) + .1}
+                 for i, token in enumerate(tokens)]
+        cuts = analyze.detect_near_retake(words, {'retake_near_gap': 12, 'min_gap': .55,
+                                                  'pad_head': .12})
+        self.assertTrue(cuts)
+        self.assertTrue(all(abs(x['end'] - 2.68) < 1e-6 for x in cuts))
+
     def test_seconds_per_character_flags_stretched_short_word(self):
         words = [
             {'w': 'normal', 'start': 0, 'end': .24},
