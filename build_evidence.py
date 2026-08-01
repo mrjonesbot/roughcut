@@ -8,6 +8,7 @@ import sys
 
 import analyze
 import common
+import script_alignment
 
 SCHEMA_VERSION = 1
 
@@ -47,7 +48,7 @@ def build(cfg, episode_id, words_doc, cuts_doc, silences, scripts):
                 for i, beat in enumerate(analyze.script_beats(text))
             ]
         script_items.append(item)
-    return {
+    evidence = {
         'schema_version': SCHEMA_VERSION,
         'episode': episode_id,
         'source': {
@@ -66,6 +67,13 @@ def build(cfg, episode_id, words_doc, cuts_doc, silences, scripts):
             'protected_ranges': cuts_doc.get('protected_ranges', []),
         },
     }
+    teleprompter = next((x for x in script_items if x['kind'] == 'teleprompter'), None)
+    if teleprompter:
+        evidence['alignment'] = script_alignment.align(
+            words_doc['words'], teleprompter['beats'], cfg['alignment'])
+    else:
+        evidence['alignment'] = {'status': 'no_teleprompter'}
+    return evidence
 
 
 def main():

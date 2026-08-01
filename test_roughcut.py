@@ -14,9 +14,27 @@ import build_evidence
 import common
 import promote_candidate
 import regression
+import script_alignment
 
 
 class RoughcutTests(unittest.TestCase):
+    def test_global_alignment_selects_one_best_delivery_per_beat(self):
+        def words(text, start, score):
+            return [{'i': n, 'w': token, 'start': start + n * .2,
+                     'end': start + n * .2 + .15, 'score': score}
+                    for n, token in enumerate(text.split())]
+        delivered = (words('Alpha section incomplete', 0, .5)
+                     + words('Alpha section is complete.', 3, .95)
+                     + words('Beta section follows.', 6, .95))
+        beats = [{'id': 0, 'tokens': analyze.content_tokens('Alpha section is complete.')},
+                 {'id': 1, 'tokens': analyze.content_tokens('Beta section follows.')}]
+        cfg = {'alignment_unit_gap': 1, 'alignment_min_score': .3,
+               'alignment_residue_score': .4, 'alignment_candidates_per_unit': 2,
+               'alignment_complete_bonus': .1, 'alignment_asr_weight': .1}
+        result = script_alignment.align(delivered, beats, cfg)
+        self.assertEqual([x['unit'] for x in result['selected']], [1, 2])
+        self.assertEqual(result['residue_unit_ids'], [0])
+
     def test_evidence_preserves_independent_transcript_passes(self):
         doc = {'words': [{'w': 'a'}], 'alternate_words': [{'w': 'b'}],
                'consensus_words': [[{'w': 'c'}], [{'w': 'd'}]]}

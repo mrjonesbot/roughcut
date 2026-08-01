@@ -48,6 +48,15 @@
     "true_peak_db": -1.5
   },
 
+  "alignment": {
+    "alignment_unit_gap": 1.0,
+    "alignment_min_score": 0.45,
+    "alignment_residue_score": 0.60,
+    "alignment_candidates_per_unit": 3,
+    "alignment_complete_bonus": 0.08,
+    "alignment_asr_weight": 0.04
+  },
+
   "cut": {
     "min_gap": 0.55,
     "sentence_internal_gap": 1.25,

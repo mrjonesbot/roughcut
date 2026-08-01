@@ -24,6 +24,7 @@ raw/nb-yt-07-v1.MOV
 /usr/bin/python3 roughcut/transcribe.py video-07 [--source raw/…] [--force]
 /usr/bin/python3 roughcut/analyze.py    video-07 [--aggressive-filler] [--force|--review-only]
 /usr/bin/python3 roughcut/build_evidence.py video-07
+/usr/bin/python3 roughcut/evaluate_alignment.py video-03 video-04 video-05 video-06a
 /usr/bin/python3 roughcut/render_audition.py video-07
 /usr/bin/python3 roughcut/build_timeline.py video-07 [--replace] [--dry-run] [--name scratch]
 /usr/bin/python3 roughcut/render_preview.py video-07 [--output video-07/roughcut.mp4]
