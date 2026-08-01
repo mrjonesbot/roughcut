@@ -1,0 +1,104 @@
+{
+  "repo": "/Users/nathanjones/Documents/nestingbird-yt",
+  "source_dir": "raw",
+  "work_dir": "roughcut",
+  "script_dir": "scripts/scripts",
+  "teleprompter_dir": "scripts/scripts/teleprompter",
+
+  "whisperx": "~/.buttercut/whisperx",
+  "whisper_model": "medium.en",
+  "whisper_device": "cpu",
+  "whisper_compute_type": "int8",
+
+  "transcription_secondary": {
+    "enabled": true,
+    "vad_method": "silero",
+    "chunk_size": 8
+  },
+
+  "resolve": {
+    "project": "nestingbird-yt",
+    "media_bin": "video",
+    "timeline_bin": "timelines",
+    "timeline_name": "nb-yt-{episode}-roughcut"
+  },
+
+  "audio": {
+    "enabled": true,
+    "highpass_hz": 70,
+    "comb_hum_hz": 800,
+    "comb_harmonics": 16,
+    "comb_width_hz": 24,
+    "noise_reduction_db": 18,
+    "noise_floor_db": -45,
+    "leveler_max_gain_db": 6,
+    "gate_threshold": 0.025,
+    "gate_ratio": 4,
+    "gate_range": 0.08,
+    "gate_attack_ms": 3,
+    "gate_release_ms": 100,
+    "output_gain_db": 2.0,
+    "target_lufs": -14.0,
+    "true_peak_db": -1.5
+  },
+
+  "cut": {
+    "min_gap": 0.55,
+    "sentence_internal_gap": 1.25,
+    "section_gap": 2.00,
+    "pad_head": 0.12,
+    "pad_tail": 0.20,
+    "trim_head": true,
+    "trim_tail": true,
+
+    "filler_words": ["um", "umm", "uh", "uhh", "er", "erm", "hmm", "mm", "mhm"],
+    "aggressive_filler_words": ["so", "like", "basically", "actually", "right"],
+
+    "reset_phrases_strong": [
+      "let me start that over",
+      "let me start over",
+      "let me try that again",
+      "let me try again",
+      "let's try that again",
+      "let's try again",
+      "start that over",
+      "let me redo that",
+      "let me do that again",
+      "one more time",
+      "from the top",
+      "take two",
+      "take three",
+      "scratch that",
+      "strike that"
+    ],
+    "reset_phrases_weak": ["sorry", "my bad", "hold on", "nope", "oops", "whoops"],
+
+    "retake_ngram": 4,
+    "retake_window": 35.0,
+    "retake_max_repeats": 3,
+    "retake_near_gap": 12.0,
+    "retake_min_match_far": 6,
+
+    "false_start_max_words": 8,
+    "false_start_prefix": 2,
+
+    "alignment_anomaly_seconds": 1.5,
+    "alignment_reset_pause": 0.30,
+    "alignment_silence_db": -38,
+    "alignment_min_speech_side": 0.20,
+    "alignment_trailing_slop": 0.10,
+    "consensus_gap_seconds": 1.0,
+    "performance_gap_seconds": 2.0,
+    "performance_slate_words": ["good", "okay", "ok"],
+    "auto_short_island": 0.35,
+    "visual_guard_min_silence": 0.40,
+    "visual_tail_hold": 0.20,
+    "visual_head_hold": 0.12,
+    "visual_guard_boundary_slop": 0.05,
+
+    "min_segment": 0.15,
+    "audit_short_segment": 1.00,
+    "audit_close_splices": 2.00,
+    "audit_splices_per_minute": 10.0
+  }
+}

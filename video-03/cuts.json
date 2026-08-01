@@ -1,0 +1,2662 @@
+{
+  "id": "video-03",
+  "source": "/Users/nathanjones/Documents/nestingbird-yt/raw/nb-yt-03-v1.MOV",
+  "duration": 650.7501,
+  "frames": 19503,
+  "fps": 29.97002997002997,
+  "fps_rational": [
+    30000,
+    1001
+  ],
+  "config": {
+    "min_gap": 0.55,
+    "sentence_internal_gap": 1.25,
+    "section_gap": 2.0,
+    "pad_head": 0.12,
+    "pad_tail": 0.2,
+    "trim_head": true,
+    "trim_tail": true,
+    "filler_words": [
+      "um",
+      "umm",
+      "uh",
+      "uhh",
+      "er",
+      "erm",
+      "hmm",
+      "mm",
+      "mhm"
+    ],
+    "aggressive_filler_words": [
+      "so",
+      "like",
+      "basically",
+      "actually",
+      "right"
+    ],
+    "reset_phrases_strong": [
+      "let me start that over",
+      "let me start over",
+      "let me try that again",
+      "let me try again",
+      "let's try that again",
+      "let's try again",
+      "start that over",
+      "let me redo that",
+      "let me do that again",
+      "one more time",
+      "from the top",
+      "take two",
+      "take three",
+      "scratch that",
+      "strike that"
+    ],
+    "reset_phrases_weak": [
+      "sorry",
+      "my bad",
+      "hold on",
+      "nope",
+      "oops",
+      "whoops"
+    ],
+    "retake_ngram": 4,
+    "retake_window": 35.0,
+    "retake_max_repeats": 3,
+    "retake_near_gap": 12.0,
+    "retake_min_match_far": 6,
+    "false_start_max_words": 8,
+    "false_start_prefix": 2,
+    "alignment_anomaly_seconds": 1.5,
+    "alignment_reset_pause": 0.3,
+    "alignment_silence_db": -38,
+    "alignment_min_speech_side": 0.2,
+    "alignment_trailing_slop": 0.1,
+    "consensus_gap_seconds": 1.0,
+    "performance_gap_seconds": 2.0,
+    "performance_slate_words": [
+      "good",
+      "okay",
+      "ok"
+    ],
+    "auto_short_island": 0.35,
+    "visual_guard_min_silence": 0.4,
+    "visual_tail_hold": 0.2,
+    "visual_head_hold": 0.12,
+    "visual_guard_boundary_slop": 0.05,
+    "min_segment": 0.15,
+    "audit_short_segment": 1.0,
+    "audit_close_splices": 2.0,
+    "audit_splices_per_minute": 10.0
+  },
+  "protected_ranges": [
+    {
+      "start": 253.156,
+      "end": 263.045,
+      "text": "Every board member should be able to read the bank statements through fiduciary duty",
+      "note": "approved content: intentional parallel wording is not a retake"
+    }
+  ],
+  "cuts": [
+    {
+      "reason": "head",
+      "start": 0.0,
+      "end": 10.629437000000001,
+      "confidence": "high",
+      "note": " [visual silence guard] [visual silence guard]",
+      "id": "c001",
+      "text": "",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 14.041938,
+      "end": 14.497,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c002",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 22.434,
+      "end": 23.226,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c003",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 31.965,
+      "end": 32.516,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c004",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "alignment_reset",
+      "start": 31.965,
+      "end": 34.535,
+      "confidence": "high",
+      "text": "I've also added some free resources",
+      "note": "audio reset pause hidden inside 2.46s WhisperX alignment for 'resources' [confirmed by both transcript alignments] [visual silence guard]",
+      "id": "c005",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 38.069,
+      "end": 38.858,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c006",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 42.932917,
+      "end": 43.325,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c007",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 48.689771,
+      "end": 49.094,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c008",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 50.896,
+      "end": 53.119,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c009",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "short_island",
+      "start": 50.943354,
+      "end": 54.946708,
+      "confidence": "high",
+      "note": "speech-free flash-frame island between active cuts [visual silence guard]",
+      "id": "c010",
+      "text": "",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 53.213,
+      "end": 54.983,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c011",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 56.906,
+      "end": 57.267,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c012",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 62.855,
+      "end": 63.256,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c013",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 66.010771,
+      "end": 66.612,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c014",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 72.319,
+      "end": 72.744,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c015",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 74.498,
+      "end": 76.563,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c016",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "performance_gap",
+      "start": 74.498,
+      "end": 87.077,
+      "confidence": "high",
+      "text": "Good.",
+      "note": "independent transcript: between-take gap containing only slate word(s) [visual silence guard]",
+      "id": "c017",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "manual",
+      "start": 74.49802100000001,
+      "end": 87.077,
+      "confidence": "high",
+      "text": "Good / repeated chair setup",
+      "note": "visual QA: confirmed nonverbal setup footage [visual silence guard]",
+      "id": "m007",
+      "enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 76.636,
+      "end": 77.198,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c018",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 77.516,
+      "end": 79.994,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c019",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 77.715646,
+      "end": 80.386,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c020",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 81.701,
+      "end": 82.715,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c021",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 82.025,
+      "end": 82.835,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c022",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 84.118,
+      "end": 84.602,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c023",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 84.318,
+      "end": 87.061146,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c024",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 84.956,
+      "end": 87.077,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c025",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 85.155687,
+      "end": 91.78,
+      "confidence": "medium",
+      "text": "But on a small self-managed building, the treasurer is",
+      "take_a": [
+        87.197,
+        91.78
+      ],
+      "take_b": [
+        91.78,
+        94.926
+      ],
+      "keep_earlier": false,
+      "match_words": 9,
+      "enabled": true,
+      "note": "\"but on a small\" said twice 4.6s apart [visual silence guard] [visual silence guard]",
+      "id": "c026",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 85.155687,
+      "end": 91.842,
+      "confidence": "medium",
+      "text": "but on a small self-managed building. The treasurer is,",
+      "take_a": [
+        87.17,
+        91.842
+      ],
+      "take_b": [
+        91.842,
+        94.932
+      ],
+      "keep_earlier": false,
+      "match_words": 9,
+      "enabled": true,
+      "note": "independent transcript: \"but on a small\" said twice 4.7s apart [visual silence guard] [visual silence guard]",
+      "id": "c027",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 97.521,
+      "end": 98.032,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c028",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 97.521,
+      "end": 106.274,
+      "confidence": "medium",
+      "text": "And that's where rigid roles start to create bottom-up.",
+      "take_a": [
+        98.148,
+        106.274
+      ],
+      "take_b": [
+        106.274,
+        108.63
+      ],
+      "keep_earlier": false,
+      "match_words": 8,
+      "enabled": true,
+      "note": "independent transcript: \"and that's where rigid\" said twice 8.1s apart [visual silence guard]",
+      "id": "c029",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 108.851,
+      "end": 109.273,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c030",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 110.394,
+      "end": 110.856,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c031",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 123.614625,
+      "end": 123.934,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c032",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 125.751,
+      "end": 126.156,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c033",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "manual",
+      "start": 125.75125,
+      "end": 129.045,
+      "confidence": "high",
+      "text": "By the time...",
+      "note": "rendered-output QA: remove first attempt; preserve 120ms before clean restart omitted by both transcripts [visual silence guard]",
+      "id": "m008",
+      "enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 127.703,
+      "end": 128.783,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c034",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 127.902604,
+      "end": 129.165,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c035",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 133.822938,
+      "end": 134.491,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c036",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "false_start",
+      "start": 133.822938,
+      "end": 142.43,
+      "confidence": "medium",
+      "text": "The grass was completely overgrown because",
+      "note": "next run restarts with \"the grass\" [visual silence guard] [visual silence guard]",
+      "id": "c037",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "false_start",
+      "start": 133.822938,
+      "end": 142.43,
+      "confidence": "medium",
+      "text": "The grass was completely overgrown because...",
+      "note": "independent transcript: next run restarts with \"the grass\" [visual silence guard] [visual silence guard]",
+      "id": "c038",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 133.822938,
+      "end": 142.507,
+      "confidence": "medium",
+      "text": "The grass was completely overgrown because",
+      "take_a": [
+        134.611,
+        142.507
+      ],
+      "take_b": [
+        142.507,
+        146.492
+      ],
+      "keep_earlier": false,
+      "match_words": 5,
+      "enabled": true,
+      "note": "\"the grass was completely\" said twice 7.9s apart [visual silence guard] [visual silence guard]",
+      "id": "c039",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 133.822938,
+      "end": 142.53,
+      "confidence": "medium",
+      "text": "The grass was completely overgrown because...",
+      "take_a": [
+        134.53,
+        142.53
+      ],
+      "take_b": [
+        142.53,
+        144.123
+      ],
+      "keep_earlier": false,
+      "match_words": 5,
+      "enabled": true,
+      "note": "independent transcript: \"the grass was completely\" said twice 8.0s apart [visual silence guard] [visual silence guard]",
+      "id": "c040",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 136.72968699999998,
+      "end": 142.43,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c041",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "manual",
+      "start": 142.616,
+      "end": 144.846,
+      "confidence": "high",
+      "text": "The grass was completely overgrown before I",
+      "note": "rendered-output QA: concealed retry detected by third transcription pass",
+      "id": "m004",
+      "enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 148.208,
+      "end": 148.795,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c042",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 148.208,
+      "end": 153.658,
+      "confidence": "medium",
+      "text": "And while that's a small example. And while",
+      "take_a": [
+        148.866,
+        153.658
+      ],
+      "take_b": [
+        153.658,
+        157.309
+      ],
+      "keep_earlier": false,
+      "match_words": 11,
+      "enabled": true,
+      "note": "independent transcript: \"that's a small example\" said twice 4.5s apart [visual silence guard]",
+      "id": "c043",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 148.208,
+      "end": 172.628,
+      "confidence": "medium",
+      "text": "And while that's a small example, and while that's a small example, and while that's a small, almost menial example, the same thing can happen when there's more, and while that's a small example, the same thing also happens when there's more at stake. Here's the thing, nobody does anything wrong. And while",
+      "take_a": [
+        148.915,
+        172.628
+      ],
+      "take_b": [
+        172.628,
+        191.634
+      ],
+      "keep_earlier": false,
+      "match_words": 13,
+      "enabled": true,
+      "note": "\"that's a small almost\" said twice 15.8s apart [visual silence guard]",
+      "id": "c044",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 153.658,
+      "end": 156.866,
+      "confidence": "medium",
+      "text": "while that's a small example. And while that's a small, almost menial example, the same thing can happen when there's more And while",
+      "take_a": [
+        153.658,
+        156.866
+      ],
+      "take_b": [
+        156.866,
+        163.722
+      ],
+      "keep_earlier": false,
+      "match_words": 6,
+      "enabled": true,
+      "note": "independent transcript: \"that's a small example\" said twice 8.6s apart",
+      "id": "c045",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 153.658,
+      "end": 172.642,
+      "confidence": "low",
+      "text": "while that's a small example. And while that's a small, almost menial example, the same thing can happen when there's more And while that's a small example, the same thing also happens when there's more at stake. Here's the thing, nobody does anything wrong. And while that's a small, almost menial example, the same thing can happen on something. And while that's a small. And while that's a really",
+      "take_a": [
+        153.658,
+        172.642
+      ],
+      "take_b": [
+        172.642,
+        205.234
+      ],
+      "keep_earlier": false,
+      "match_words": 4,
+      "enabled": false,
+      "note": "independent transcript: \"small example and while\" said twice 26.3s apart; only 4 words match at that distance \u2014 could be a phrase the video leans on, or a reworded retry. Off by default; enable if the transcript shows a real restart.",
+      "id": "c046",
+      "auto_enabled": false
+    },
+    {
+      "reason": "silence",
+      "start": 169.02487499999998,
+      "end": 172.537417,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c047",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 172.628,
+      "end": 196.861,
+      "confidence": "low",
+      "text": "And while that's a small, almost menial example, the same thing can happen on something. And while that's a small, and while that's a really small example, and while overgrown, and while overgrown grass really doesn't hurt anybody, that small example can turn into a really big problem if there is an actual emergency and nobody's gonna. And while overgrown grass is not the, while overgrown, And while overgrown grass isn't the end of the world,",
+      "take_a": [
+        172.628,
+        196.861
+      ],
+      "take_b": [
+        196.861,
+        237.901
+      ],
+      "keep_earlier": false,
+      "match_words": 5,
+      "enabled": false,
+      "note": "\"the same thing can\" said twice 30.9s apart; only 5 words match at that distance \u2014 could be a phrase the video leans on, or a reworded retry. Off by default; enable if the transcript shows a real restart.",
+      "id": "c048",
+      "auto_enabled": false
+    },
+    {
+      "reason": "retake",
+      "start": 175.361,
+      "end": 204.009,
+      "confidence": "low",
+      "text": "the same thing can happen on something. And while that's a small. And while that's a really small example, and while over... And while overgrown grass really doesn't hurt anybody, that small example can turn into a really big problem if there is an actual emergency. and nobody's gonna... And while overgrown grass is not the... While overgrown grass isn't the end of the world,",
+      "take_a": [
+        175.361,
+        204.009
+      ],
+      "take_b": [
+        204.009,
+        229.709
+      ],
+      "keep_earlier": false,
+      "match_words": 5,
+      "enabled": false,
+      "note": "independent transcript: \"the same thing can\" said twice 30.9s apart; only 5 words match at that distance \u2014 could be a phrase the video leans on, or a reworded retry. Off by default; enable if the transcript shows a real restart.",
+      "id": "c049",
+      "auto_enabled": false
+    },
+    {
+      "reason": "silence",
+      "start": 177.341,
+      "end": 177.715,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c050",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "false_start",
+      "start": 177.341,
+      "end": 178.656,
+      "confidence": "medium",
+      "text": "And while that's a small,",
+      "note": "next run restarts with \"and while\" [visual silence guard]",
+      "id": "c051",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "consensus_reset",
+      "start": 177.341,
+      "end": 181.024,
+      "confidence": "high",
+      "text": "And while that's a small, and while that's a really small example,",
+      "note": "independent transcript: independent transcript recovered restart inside primary word gap [visual silence guard]",
+      "id": "c052",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "consensus_reset",
+      "start": 177.341,
+      "end": 185.36,
+      "confidence": "high",
+      "text": "And while that's a small, and while that's a really small example, and while overgrown,",
+      "note": "independent transcript: independent transcript recovered restart inside primary word gap [visual silence guard]",
+      "id": "c053",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "false_start",
+      "start": 178.936,
+      "end": 183.4,
+      "confidence": "medium",
+      "text": "and while that's a really small example,",
+      "note": "next run restarts with \"and while\" [visual silence guard]",
+      "id": "c054",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 181.299,
+      "end": 183.443,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c055",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "false_start",
+      "start": 181.332,
+      "end": 184.344,
+      "confidence": "medium",
+      "text": "and while overgrown,",
+      "note": "next run restarts with \"and while\" [visual silence guard]",
+      "id": "c056",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 193.737,
+      "end": 196.741,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c057",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 193.737,
+      "end": 203.577,
+      "confidence": "medium",
+      "text": "And while overgrown grass is not the, while overgrown,",
+      "take_a": [
+        196.861,
+        203.577
+      ],
+      "take_b": [
+        203.577,
+        205.48
+      ],
+      "keep_earlier": false,
+      "match_words": 4,
+      "enabled": true,
+      "note": "\"and while overgrown grass\" said twice 6.7s apart [visual silence guard]",
+      "id": "c058",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 198.580437,
+      "end": 200.306,
+      "confidence": "high",
+      "enabled": true,
+      "note": "inside an enabled semantic cut [visual silence guard]",
+      "id": "c059",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 201.43364599999998,
+      "end": 203.49504199999998,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c060",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 208.167646,
+      "end": 208.664,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c061",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 211.166813,
+      "end": 212.209,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c062",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 214.55191699999997,
+      "end": 215.213,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c063",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "consensus_reset",
+      "start": 214.55191699999997,
+      "end": 226.186,
+      "confidence": "high",
+      "text": "In my opinion, it comes down to three areas of ownership that",
+      "note": "independent transcript: independent transcript recovered restart inside primary word gap [visual silence guard] [visual silence guard]",
+      "id": "c064",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 214.55191699999997,
+      "end": 226.306,
+      "confidence": "medium",
+      "text": "In my opinion, it comes down to three areas of ownership. Every board member could choose.",
+      "take_a": [
+        215.266,
+        226.306
+      ],
+      "take_b": [
+        226.306,
+        229.87
+      ],
+      "keep_earlier": false,
+      "match_words": 11,
+      "enabled": true,
+      "note": "independent transcript: \"in my opinion it\" said twice 11.0s apart [visual silence guard] [visual silence guard]",
+      "id": "c065",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 218.903,
+      "end": 226.171458,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c066",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 219.102646,
+      "end": 226.291,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c067",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 226.88,
+      "end": 227.198,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c068",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "manual",
+      "start": 230.517,
+      "end": 250.670229,
+      "confidence": "high",
+      "text": "The first area is",
+      "note": "rendered-output QA: incomplete attempts through measured restart pause before clean section start [visual silence guard]",
+      "id": "m005",
+      "enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 232.361604,
+      "end": 233.928333,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c069",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 232.361604,
+      "end": 245.794,
+      "confidence": "medium",
+      "text": "The first area is financial awareness. Every board member should be able to read the blank statements,",
+      "take_a": [
+        234.018,
+        245.794
+      ],
+      "take_b": [
+        245.794,
+        255.872
+      ],
+      "keep_earlier": false,
+      "match_words": 15,
+      "enabled": true,
+      "note": "independent transcript: \"the first area is\" said twice 11.8s apart [visual silence guard] [visual silence guard]",
+      "id": "c070",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 232.361604,
+      "end": 245.808,
+      "confidence": "medium",
+      "text": "The first area is financial awareness. Every board member should be able to read the blank statements, understand...",
+      "take_a": [
+        234.037,
+        245.808
+      ],
+      "take_b": [
+        245.808,
+        254.337
+      ],
+      "keep_earlier": false,
+      "match_words": 6,
+      "enabled": true,
+      "note": "\"the first area is\" said twice 11.8s apart [visual silence guard] [visual silence guard]",
+      "id": "c071",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 235.999,
+      "end": 236.54,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c072",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 240.186521,
+      "end": 245.681375,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c073",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 240.186521,
+      "end": 245.688,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c074",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "false_start",
+      "start": 244.414,
+      "end": 247.41,
+      "confidence": "medium",
+      "text": "The first area is financial awareness.",
+      "note": "next run restarts with \"the first\" [visual silence guard]",
+      "id": "c075",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 244.414,
+      "end": 249.272,
+      "confidence": "medium",
+      "text": "The first area is financial awareness.",
+      "take_a": [
+        245.808,
+        249.272
+      ],
+      "take_b": [
+        249.272,
+        252.455
+      ],
+      "keep_earlier": false,
+      "match_words": 6,
+      "enabled": true,
+      "note": "\"the first area is\" said twice 3.5s apart [visual silence guard]",
+      "id": "c076",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 247.61,
+      "end": 249.152,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c077",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 250.253,
+      "end": 250.79,
+      "confidence": "low",
+      "enabled": false,
+      "note": "sentence-internal pause; kept for delivery rhythm",
+      "id": "c078",
+      "text": "",
+      "auto_enabled": false
+    },
+    {
+      "reason": "silence",
+      "start": 252.655,
+      "end": 253.156,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c079",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 252.696,
+      "end": 259.181,
+      "confidence": "medium",
+      "text": "Every board member should be able to read the bank statements, understand the budget, and know the reserve balance. Fiduciary duty applies to all board members equally, not just the treasurer. If someone asks how much do we have in reserves, any",
+      "take_a": [
+        253.276,
+        259.181
+      ],
+      "take_b": [
+        259.181,
+        274.174
+      ],
+      "keep_earlier": false,
+      "match_words": 6,
+      "enabled": false,
+      "note": "\"board member should be\" said twice 13.1s apart [visual silence guard] [override carried from previous run]",
+      "id": "c080",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 252.69579199999998,
+      "end": 263.603,
+      "confidence": "medium",
+      "text": "Every board member should be able to read the bank statements, understand the budget, and know the reserve balance. Piduciary duty applies to all board members equally, not just the treasurer. If someone asks, how much do we have in reserves? any",
+      "take_a": [
+        253.218,
+        263.603
+      ],
+      "take_b": [
+        263.603,
+        277.929
+      ],
+      "keep_earlier": false,
+      "match_words": 6,
+      "enabled": false,
+      "note": "independent transcript: \"board member should be\" said twice 13.2s apart [visual silence guard] [visual silence guard] [disabled by protected range]",
+      "id": "c081",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 258.581,
+      "end": 259.061,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c082",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 262.847,
+      "end": 263.425333,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c083",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 268.124,
+      "end": 269.286,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c084",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "manual",
+      "start": 272.244979,
+      "end": 350.592,
+      "confidence": "high",
+      "text": "Discard failed maintenance/vendor attempts; keep the section intro and final clean take.",
+      "note": "judgment pass: repeated and incomplete attempts [visual silence guard]",
+      "id": "m001",
+      "enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 276.537,
+      "end": 277.299,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c085",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 276.554,
+      "end": 292.546,
+      "confidence": "medium",
+      "text": "Get a quote, contact the appropriate vendor and authorize an emergency repair. if it's within the reasonable threat. When something breaks, a person who... When something breaks, the person who sees... When something breaks... The person who sees it should be able to act, get",
+      "take_a": [
+        277.406,
+        292.546
+      ],
+      "take_b": [
+        292.546,
+        308.188
+      ],
+      "keep_earlier": false,
+      "match_words": 18,
+      "enabled": true,
+      "note": "independent transcript: \"a quote contact the\" said twice 25.3s apart [visual silence guard]",
+      "id": "c086",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 288.672958,
+      "end": 289.387,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c087",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 289.774,
+      "end": 290.963458,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c088",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 290.128,
+      "end": 291.708,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c089",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 290.328,
+      "end": 292.43925,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c090",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 291.312958,
+      "end": 292.43925,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c091",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "consensus_reset",
+      "start": 292.061,
+      "end": 295.403021,
+      "confidence": "high",
+      "text": "When something breaks,",
+      "note": "independent transcript: independent transcript recovered restart inside primary word gap [visual silence guard] [visual silence guard]",
+      "id": "c092",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "near_retake",
+      "start": 292.667,
+      "end": 295.521,
+      "confidence": "high",
+      "text": "something breaks, a person who...",
+      "note": "independent transcript: one-word-variant retry found by independent transcript",
+      "id": "c093",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 293.389,
+      "end": 293.569,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c094",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 294.227,
+      "end": 295.523,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c095",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 302.233,
+      "end": 321.398,
+      "confidence": "medium",
+      "text": "get a quote, contact the vendor, and authorize the emergency repair if it's within the reasonable threshold. Waiting for the right person to handle When something breaks, the person who sees it should be able to act, get a quote, contract the vendor. When something breaks, the person who sees it should be able to act, get a",
+      "take_a": [
+        302.667,
+        321.398
+      ],
+      "take_b": [
+        321.398,
+        352.575
+      ],
+      "keep_earlier": false,
+      "match_words": 25,
+      "enabled": true,
+      "note": "\"quote contact the vendor\" said twice 34.3s apart [visual silence guard]",
+      "id": "c096",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 302.233,
+      "end": 321.41,
+      "confidence": "medium",
+      "text": "get a quote, contact the vendor, and authorize the emergency repair if it's in with if it's within the reasonable threshold. Waiting for the right person to handle When something breaks, the person who sees it should be able to act. Get a quote, contract the vendor, When something breaks, the person who sees it should be able to act. Get a quote, contact",
+      "take_a": [
+        302.666,
+        321.41
+      ],
+      "take_b": [
+        321.41,
+        358.811
+      ],
+      "keep_earlier": false,
+      "match_words": 7,
+      "enabled": true,
+      "note": "independent transcript: \"and authorize the emergency\" said twice 34.3s apart [visual silence guard]",
+      "id": "c097",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 309.167,
+      "end": 309.841,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c098",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 311.371917,
+      "end": 316.552,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c099",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 311.371917,
+      "end": 320.723312,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c100",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 316.133,
+      "end": 320.843,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c101",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 316.871958,
+      "end": 321.191,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c102",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 326.886,
+      "end": 332.592,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c103",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 326.960708,
+      "end": 333.3135,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c104",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 331.85,
+      "end": 333.316,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c105",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 336.962,
+      "end": 350.592,
+      "confidence": "medium",
+      "text": "get a quote, contact the vendor, and authorize the emergency repair if it's within the reasonable budget. When something breaks, the person who sees it should be able to act. When something breaks, the person who sees it should be able to act. Get a",
+      "take_a": [
+        336.962,
+        350.592
+      ],
+      "take_b": [
+        350.592,
+        368.678
+      ],
+      "keep_earlier": false,
+      "match_words": 21,
+      "enabled": true,
+      "note": "\"quote contact the vendor\" said twice 25.0s apart",
+      "id": "c106",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 337.635875,
+      "end": 350.626,
+      "confidence": "medium",
+      "text": "contact and authorize the emergency repair if it's within the reasonable budget. God damn it. When something breaks, the person who sees it should be able to act. When something breaks, the person who sees it should be able to act. Get a quote, contact the vendor, and authorize an emergency",
+      "take_a": [
+        338.087,
+        350.626
+      ],
+      "take_b": [
+        350.626,
+        372.172
+      ],
+      "keep_earlier": false,
+      "match_words": 7,
+      "enabled": true,
+      "note": "independent transcript: \"repair if it's within\" said twice 24.9s apart [visual silence guard] [visual silence guard]",
+      "id": "c107",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 344.34583299999997,
+      "end": 346.477,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c108",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 344.34583299999997,
+      "end": 350.509,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c109",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 345.945854,
+      "end": 350.509,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c110",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "manual",
+      "start": 346.79756199999997,
+      "end": 358.724,
+      "confidence": "high",
+      "text": "When something breaks, the person who sees it should be able to act.",
+      "note": "judgment pass: duplicate sentence immediately before complete take [visual silence guard]",
+      "id": "m003",
+      "enabled": true
+    },
+    {
+      "reason": "consensus_reset",
+      "start": 346.79756199999997,
+      "end": 358.598375,
+      "confidence": "high",
+      "text": "When something breaks, the person who sees it should be able to act.",
+      "note": "independent transcript: independent transcript recovered restart inside primary word gap [visual silence guard] [visual silence guard]",
+      "id": "c111",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 353.416,
+      "end": 354.002,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c112",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 354.291,
+      "end": 358.604,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c113",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 361.353,
+      "end": 361.808,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c114",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 367.557,
+      "end": 368.198,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c115",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "false_start",
+      "start": 367.557,
+      "end": 371.285167,
+      "confidence": "medium",
+      "text": "Waiting for the right person to",
+      "note": "independent transcript: next run restarts with \"waiting for\" [visual silence guard] [visual silence guard]",
+      "id": "c116",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "consensus_reset",
+      "start": 367.557,
+      "end": 371.711,
+      "confidence": "high",
+      "text": "Waiting for the right person to",
+      "note": "independent transcript: independent transcript recovered restart inside primary word gap [visual silence guard]",
+      "id": "c117",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 367.557,
+      "end": 371.81,
+      "confidence": "medium",
+      "text": "Waiting for the right person to",
+      "take_a": [
+        368.301,
+        371.81
+      ],
+      "take_b": [
+        371.81,
+        373.417
+      ],
+      "keep_earlier": false,
+      "match_words": 6,
+      "enabled": true,
+      "note": "independent transcript: \"waiting for the right\" said twice 3.5s apart [visual silence guard]",
+      "id": "c118",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 370.3,
+      "end": 371.711,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c119",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 370.351771,
+      "end": 371.831,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c120",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 372.91,
+      "end": 373.312,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c121",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 375.921,
+      "end": 376.59,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c122",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "consensus_reset",
+      "start": 384.601,
+      "end": 398.355,
+      "confidence": "high",
+      "text": "For our building, board members could authorize a repair at or under $500 without needing explicit approval.",
+      "note": "independent transcript: independent transcript recovered restart inside primary word gap [visual silence guard]",
+      "id": "c123",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 384.601,
+      "end": 398.466,
+      "confidence": "medium",
+      "text": "For our building, board members could authorize a repair at or under $500 without needing explicit approval.",
+      "take_a": [
+        385.491,
+        398.466
+      ],
+      "take_b": [
+        398.466,
+        404.338
+      ],
+      "keep_earlier": false,
+      "match_words": 34,
+      "enabled": true,
+      "note": "independent transcript: \"for our building board\" said twice 13.0s apart [visual silence guard]",
+      "id": "c124",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 384.601,
+      "end": 398.472,
+      "confidence": "medium",
+      "text": "For our building, board members could authorize a repair at or under $500 without needing explicit approval.",
+      "take_a": [
+        385.471,
+        398.472
+      ],
+      "take_b": [
+        398.472,
+        404.342
+      ],
+      "keep_earlier": false,
+      "match_words": 34,
+      "enabled": true,
+      "note": "\"for our building board\" said twice 13.0s apart [visual silence guard]",
+      "id": "c125",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 391.772,
+      "end": 398.355,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c126",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 391.772,
+      "end": 398.355,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c127",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 396.414896,
+      "end": 408.288,
+      "confidence": "medium",
+      "text": "For our building, board members could authorize a repair at or under $500 without needing explicit approval.",
+      "take_a": [
+        398.472,
+        408.288
+      ],
+      "take_b": [
+        408.288,
+        414.138
+      ],
+      "keep_earlier": false,
+      "match_words": 33,
+      "enabled": true,
+      "note": "\"for our building board\" said twice 9.8s apart [visual silence guard] [visual silence guard]",
+      "id": "c128",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 396.414896,
+      "end": 408.322,
+      "confidence": "medium",
+      "text": "For our building, board members could authorize a repair at or under $500 without needing explicit approval.",
+      "take_a": [
+        398.466,
+        408.322
+      ],
+      "take_b": [
+        408.322,
+        416.018
+      ],
+      "keep_earlier": false,
+      "match_words": 33,
+      "enabled": true,
+      "note": "independent transcript: \"for our building board\" said twice 9.9s apart [visual silence guard] [visual silence guard]",
+      "id": "c129",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 404.351,
+      "end": 408.213,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c130",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 414.28889599999997,
+      "end": 414.92,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c131",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "consensus_reset",
+      "start": 414.28889599999997,
+      "end": 416.627,
+      "confidence": "high",
+      "text": "Check your",
+      "note": "independent transcript: independent transcript recovered restart inside primary word gap [visual silence guard] [visual silence guard]",
+      "id": "c132",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 415.872,
+      "end": 416.747,
+      "confidence": "low",
+      "enabled": false,
+      "note": "sentence-internal pause; kept for delivery rhythm",
+      "id": "c133",
+      "text": "",
+      "auto_enabled": false
+    },
+    {
+      "reason": "silence",
+      "start": 422.329,
+      "end": 423.518,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c134",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 425.901,
+      "end": 426.661,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c135",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 431.328,
+      "end": 431.93,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c136",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "short_island",
+      "start": 431.35724999999996,
+      "end": 432.05,
+      "confidence": "high",
+      "note": "speech-free flash-frame island between active cuts [visual silence guard]",
+      "id": "c137",
+      "text": "",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "false_start",
+      "start": 432.05,
+      "end": 433.168,
+      "confidence": "medium",
+      "text": "Every board",
+      "note": "next run restarts with \"every board\" [visual silence guard]",
+      "id": "c138",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 432.60862499999996,
+      "end": 433.288,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c139",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "short_island",
+      "start": 432.60862499999996,
+      "end": 434.40247899999997,
+      "confidence": "high",
+      "note": "speech-free flash-frame island between active cuts [visual silence guard]",
+      "id": "c140",
+      "text": "",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 433.615,
+      "end": 439.24427099999997,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c141",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 433.815,
+      "end": 439.24427099999997,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c142",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 443.612875,
+      "end": 444.604,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c143",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 445.685,
+      "end": 445.793,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c144",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "short_island",
+      "start": 445.793,
+      "end": 445.8,
+      "confidence": "high",
+      "note": "speech-free flash-frame island between active cuts",
+      "id": "c145",
+      "text": "",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 445.8,
+      "end": 446.086,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c146",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 450.571,
+      "end": 451.272,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c147",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 461.024,
+      "end": 461.704,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c148",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 464.061542,
+      "end": 475.035,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c149",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 464.061542,
+      "end": 475.035,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c150",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 477.556,
+      "end": 477.859,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c151",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 479.799,
+      "end": 480.207,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c152",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "manual",
+      "start": 485.50064599999996,
+      "end": 491.0925,
+      "confidence": "high",
+      "text": "Annual filings registered",
+      "note": "rendered-output QA: malformed attempt before clean annual-filings sentence [visual silence guard] [visual silence guard]",
+      "id": "m006",
+      "enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 505.408,
+      "end": 506.111,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c153",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 505.475708,
+      "end": 530.007,
+      "confidence": "medium",
+      "text": "The real structure that works on a small board is areas of focus, not exclusive ownership. Instead of rigid roles, you say, I'll keep an eye on finances, you watch vendors,",
+      "take_a": [
+        506.231,
+        530.007
+      ],
+      "take_b": [
+        530.007,
+        540.12
+      ],
+      "keep_earlier": false,
+      "match_words": 18,
+      "enabled": true,
+      "note": "\"the real structure that\" said twice 23.8s apart [visual silence guard] [visual silence guard]",
+      "id": "c154",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 505.475708,
+      "end": 530.082,
+      "confidence": "medium",
+      "text": "The real structure that works on a small board is areas of focus, not exclusive ownership. Instead of rigid roles, you say I'll keep an eye on finances. You watch vendors. A",
+      "take_a": [
+        506.178,
+        530.082
+      ],
+      "take_b": [
+        530.082,
+        541.605
+      ],
+      "keep_earlier": false,
+      "match_words": 15,
+      "enabled": true,
+      "note": "independent transcript: \"real structure that works\" said twice 23.8s apart [visual silence guard] [visual silence guard]",
+      "id": "c155",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 511.34052099999997,
+      "end": 511.928,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c156",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 516.713,
+      "end": 524.864,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c157",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 525.358,
+      "end": 526.986,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c158",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 525.558,
+      "end": 529.909312,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c159",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 526.041875,
+      "end": 529.909312,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c160",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 543.985,
+      "end": 544.967,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c161",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 549.6227710000001,
+      "end": 550.254,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c162",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 551.455,
+      "end": 551.836,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c163",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 557.434521,
+      "end": 558.115,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c164",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 561.173,
+      "end": 561.763,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c165",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 563.165,
+      "end": 565.262,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c166",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "short_island",
+      "start": 563.248271,
+      "end": 565.883687,
+      "confidence": "high",
+      "note": "speech-free flash-frame island between active cuts [visual silence guard]",
+      "id": "c167",
+      "text": "",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 565.368,
+      "end": 566.004,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c168",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "near_retake",
+      "start": 565.568,
+      "end": 572.319354,
+      "confidence": "high",
+      "text": "If everyone can step in,",
+      "note": "independent transcript: one-word-variant retry found by independent transcript [visual silence guard] [visual silence guard]",
+      "id": "c169",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "consensus_reset",
+      "start": 566.31,
+      "end": 572.319354,
+      "confidence": "high",
+      "text": "If",
+      "note": "independent transcript: independent transcript recovered restart inside primary word gap [visual silence guard] [visual silence guard]",
+      "id": "c170",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "consensus_reset",
+      "start": 566.31,
+      "end": 574.927,
+      "confidence": "high",
+      "text": "If anyone can step in, no",
+      "note": "independent transcript: independent transcript recovered restart inside primary word gap",
+      "id": "c171",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 571.165,
+      "end": 572.398,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c172",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "false_start",
+      "start": 571.3646040000001,
+      "end": 574.874375,
+      "confidence": "medium",
+      "text": "if anyone can step in. Nobody becomes,",
+      "note": "independent transcript: next run restarts with \"if anyone\" [visual silence guard] [visual silence guard]",
+      "id": "c173",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 571.3646040000001,
+      "end": 575.047,
+      "confidence": "medium",
+      "text": "if anyone can step in. Nobody becomes,",
+      "take_a": [
+        572.414,
+        575.047
+      ],
+      "take_b": [
+        575.047,
+        576.953
+      ],
+      "keep_earlier": false,
+      "match_words": 5,
+      "enabled": true,
+      "note": "independent transcript: \"if anyone can step\" said twice 2.6s apart [visual silence guard] [visual silence guard]",
+      "id": "c174",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 574.412,
+      "end": 574.994,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c175",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 576.06,
+      "end": 576.403,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c176",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 578.705875,
+      "end": 579.969,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c177",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 581.671,
+      "end": 582.052,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c178",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "manual",
+      "start": 581.693167,
+      "end": 609.664,
+      "confidence": "high",
+      "text": "Coverage is / failed CTA start and teleprompter adjustment",
+      "note": "judgment pass: abandoned close, handling/cough, then clean CTA restart [visual silence guard]",
+      "id": "m002",
+      "enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 582.99,
+      "end": 595.85,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard]",
+      "id": "c179",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 582.99,
+      "end": 609.826,
+      "confidence": "medium",
+      "text": "To help you set this up on your own, to help...",
+      "take_a": [
+        595.938,
+        609.826
+      ],
+      "take_b": [
+        609.826,
+        611.656
+      ],
+      "keep_earlier": false,
+      "match_words": 9,
+      "enabled": true,
+      "note": "independent transcript: \"to help you set\" said twice 13.9s apart [visual silence guard]",
+      "id": "c180",
+      "auto_enabled": true
+    },
+    {
+      "reason": "false_start",
+      "start": 597.332,
+      "end": 603.639,
+      "confidence": "medium",
+      "text": "to help...",
+      "note": "independent transcript: next run restarts with \"to help\" [visual silence guard]",
+      "id": "c181",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 613.529833,
+      "end": 614.079,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c182",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 621.954958,
+      "end": 622.65,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c183",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 630.051,
+      "end": 630.753,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c184",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 630.096854,
+      "end": 637.794,
+      "confidence": "medium",
+      "text": "If this shifted how you think about running your board, I'd really appreciate a like.",
+      "take_a": [
+        630.818,
+        637.794
+      ],
+      "take_b": [
+        637.794,
+        640.926
+      ],
+      "keep_earlier": false,
+      "match_words": 7,
+      "enabled": true,
+      "note": "independent transcript: \"if this shifted how\" said twice 7.0s apart [visual silence guard] [visual silence guard]",
+      "id": "c185",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 630.096854,
+      "end": 637.886,
+      "confidence": "medium",
+      "text": "If this shifted how you think about running your board, I'd really appreciate a like. If this shifted...",
+      "take_a": [
+        630.873,
+        637.886
+      ],
+      "take_b": [
+        637.886,
+        641.513
+      ],
+      "keep_earlier": false,
+      "match_words": 7,
+      "enabled": true,
+      "note": "\"if this shifted how\" said twice 7.0s apart [visual silence guard] [visual silence guard]",
+      "id": "c186",
+      "auto_enabled": true
+    },
+    {
+      "reason": "consensus_reset",
+      "start": 633.9895210000001,
+      "end": 637.715,
+      "confidence": "high",
+      "text": "If this shifted...",
+      "note": "independent transcript: independent transcript recovered restart inside primary word gap [visual silence guard] [visual silence guard]",
+      "id": "c187",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 636.1156870000001,
+      "end": 637.766,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary [visual silence guard] [visual silence guard]",
+      "id": "c188",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 636.1156870000001,
+      "end": 640.023,
+      "confidence": "medium",
+      "text": "If this shifted how you think about your board,",
+      "take_a": [
+        637.794,
+        640.023
+      ],
+      "take_b": [
+        640.023,
+        641.489
+      ],
+      "keep_earlier": false,
+      "match_words": 7,
+      "enabled": true,
+      "note": "independent transcript: \"if this shifted how\" said twice 2.2s apart [visual silence guard] [visual silence guard]",
+      "id": "c189",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 637.886,
+      "end": 640.05,
+      "confidence": "medium",
+      "text": "If this shifted how you think about your board...",
+      "take_a": [
+        637.886,
+        640.05
+      ],
+      "take_b": [
+        640.05,
+        641.513
+      ],
+      "keep_earlier": false,
+      "match_words": 7,
+      "enabled": true,
+      "note": "\"if this shifted how\" said twice 2.2s apart",
+      "id": "c190",
+      "auto_enabled": true
+    },
+    {
+      "reason": "manual",
+      "start": 561.173,
+      "end": 563.165,
+      "confidence": "high",
+      "text": "Everyone cross-trains.",
+      "note": "editorial removal requested during candidate review",
+      "id": "m009",
+      "enabled": true
+    },
+    {
+      "reason": "manual",
+      "start": 172.628,
+      "end": 203.577,
+      "confidence": "high",
+      "text": "Abandoned And while / overgrown grass attempts",
+      "note": "rendered-output regression QA: durable replacement for lost weak-retake override",
+      "id": "m010",
+      "enabled": true
+    },
+    {
+      "reason": "tail",
+      "start": 646.129854,
+      "end": 650.75,
+      "confidence": "high",
+      "note": " [visual silence guard] [visual silence guard]",
+      "id": "c191",
+      "text": "",
+      "enabled": true,
+      "auto_enabled": true
+    }
+  ]
+}

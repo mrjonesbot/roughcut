@@ -1,0 +1,1105 @@
+{
+  "id": "video-06b",
+  "source": "/Users/nathanjones/Documents/nestingbird-yt/raw/nb-yt-06b-v1.MOV",
+  "duration": 523.4229,
+  "frames": 15687,
+  "fps": 29.97002997002997,
+  "fps_rational": [
+    30000,
+    1001
+  ],
+  "config": {
+    "min_gap": 0.55,
+    "sentence_internal_gap": 1.25,
+    "section_gap": 2.0,
+    "pad_head": 0.12,
+    "pad_tail": 0.2,
+    "trim_head": true,
+    "trim_tail": true,
+    "filler_words": [
+      "um",
+      "umm",
+      "uh",
+      "uhh",
+      "er",
+      "erm",
+      "hmm",
+      "mm",
+      "mhm"
+    ],
+    "aggressive_filler_words": [
+      "so",
+      "like",
+      "basically",
+      "actually",
+      "right"
+    ],
+    "reset_phrases_strong": [
+      "let me start that over",
+      "let me start over",
+      "let me try that again",
+      "let me try again",
+      "let's try that again",
+      "let's try again",
+      "start that over",
+      "let me redo that",
+      "let me do that again",
+      "one more time",
+      "from the top",
+      "take two",
+      "take three",
+      "scratch that",
+      "strike that"
+    ],
+    "reset_phrases_weak": [
+      "sorry",
+      "my bad",
+      "hold on",
+      "nope",
+      "oops",
+      "whoops"
+    ],
+    "retake_ngram": 4,
+    "retake_window": 35.0,
+    "retake_max_repeats": 3,
+    "retake_near_gap": 12.0,
+    "retake_min_match_far": 6,
+    "false_start_max_words": 8,
+    "false_start_prefix": 2,
+    "min_segment": 0.15,
+    "audit_short_segment": 1.0,
+    "audit_close_splices": 2.0,
+    "audit_splices_per_minute": 10.0
+  },
+  "cuts": [
+    {
+      "reason": "head",
+      "start": 0.0,
+      "end": 18.271,
+      "confidence": "high",
+      "id": "c001",
+      "text": "",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 22.455,
+      "end": 34.786,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c002",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 36.407,
+      "end": 36.728,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c003",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 36.848,
+      "end": 43.354,
+      "confidence": "medium",
+      "text": "They're dense, they're written in legal language, and they feel like they were designed to be unreadable.",
+      "take_a": [
+        36.848,
+        43.354
+      ],
+      "take_b": [
+        43.354,
+        47.338
+      ],
+      "keep_earlier": true,
+      "match_words": 9,
+      "enabled": true,
+      "note": "\"and they feel like\" said twice 4.0s apart [override carried from previous run]",
+      "id": "c004",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 41.993,
+      "end": 43.234,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c005",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 45.696,
+      "end": 46.077,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c006",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 49.642,
+      "end": 65.205,
+      "confidence": "medium",
+      "text": "Out of a couple hundred pages. But here's the thing, you don't have to read them up. But here's the thing, you don't have to read them ending. But here's the thing, you don't have to read them cover to cover.",
+      "take_a": [
+        49.642,
+        65.205
+      ],
+      "take_b": [
+        65.205,
+        75.781
+      ],
+      "keep_earlier": false,
+      "match_words": 6,
+      "enabled": true,
+      "note": "\"out of a couple\" said twice 25.1s apart",
+      "id": "c007",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 51.003,
+      "end": 65.085,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c008",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 65.205,
+      "end": 68.349,
+      "confidence": "medium",
+      "text": "But here's the thing, you don't have to read them up. But",
+      "take_a": [
+        65.205,
+        68.349
+      ],
+      "take_b": [
+        68.349,
+        71.634
+      ],
+      "keep_earlier": false,
+      "match_words": 10,
+      "enabled": true,
+      "note": "\"here's the thing you\" said twice 3.2s apart",
+      "id": "c009",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 67.408,
+      "end": 68.229,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c010",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 68.349,
+      "end": 71.554,
+      "confidence": "medium",
+      "text": "But here's the thing, you don't have to read them ending. But",
+      "take_a": [
+        68.349,
+        71.554
+      ],
+      "take_b": [
+        71.554,
+        73.717
+      ],
+      "keep_earlier": false,
+      "match_words": 10,
+      "enabled": true,
+      "note": "\"here's the thing you\" said twice 3.2s apart",
+      "id": "c011",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 74.298,
+      "end": 74.6,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c012",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 80.825,
+      "end": 81.366,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c013",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 81.946,
+      "end": 83.187,
+      "confidence": "low",
+      "enabled": false,
+      "note": "sentence-internal pause; kept for delivery rhythm",
+      "id": "c014",
+      "text": "",
+      "auto_enabled": false
+    },
+    {
+      "reason": "silence",
+      "start": 109.471,
+      "end": 109.792,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c015",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 111.393,
+      "end": 115.077,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c016",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 116.538,
+      "end": 116.879,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c017",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 124.806,
+      "end": 125.566,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c018",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 129.29,
+      "end": 129.77,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c019",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 129.89,
+      "end": 135.453,
+      "confidence": "medium",
+      "text": "Your bylaws are your manual operators",
+      "take_a": [
+        129.89,
+        135.453
+      ],
+      "take_b": [
+        135.453,
+        137.055
+      ],
+      "keep_earlier": false,
+      "match_words": 4,
+      "enabled": true,
+      "note": "\"your bylaws are your\" said twice 5.6s apart",
+      "id": "c020",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 130.891,
+      "end": 132.032,
+      "confidence": "high",
+      "enabled": true,
+      "note": "inside an enabled semantic cut",
+      "id": "c021",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 132.973,
+      "end": 135.333,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c022",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 140.738,
+      "end": 141.138,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c023",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 145.322,
+      "end": 146.263,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c024",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 146.383,
+      "end": 167.617,
+      "confidence": "medium",
+      "text": "I made a separate video on that hierarchy if you want that in detail. It's linked at the end. I made a whole video describing",
+      "take_a": [
+        146.383,
+        167.617
+      ],
+      "take_b": [
+        167.617,
+        176.367
+      ],
+      "keep_earlier": false,
+      "match_words": 13,
+      "enabled": true,
+      "note": "\"that hierarchy if you\" said twice 21.4s apart",
+      "id": "c025",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 152.489,
+      "end": 155.052,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c026",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 162.318,
+      "end": 167.497,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c027",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 173.944,
+      "end": 174.806,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c028",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 176.567,
+      "end": 176.828,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c029",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 178.81,
+      "end": 179.771,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c030",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 181.273,
+      "end": 181.513,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c031",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 188.381,
+      "end": 188.822,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c032",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 198.063,
+      "end": 198.605,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c033",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 203.851,
+      "end": 204.673,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c034",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 207.817,
+      "end": 208.518,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c035",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 229.735,
+      "end": 246.812,
+      "confidence": "medium",
+      "text": "How much can the board levy by itself, and what's the line that sends it to the owners? Same question for special assessments. How much can each, same question for special assessments.",
+      "take_a": [
+        229.735,
+        246.812
+      ],
+      "take_b": [
+        246.812,
+        258.197
+      ],
+      "keep_earlier": false,
+      "match_words": 11,
+      "enabled": true,
+      "note": "\"how much can the\" said twice 23.1s apart",
+      "id": "c036",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 233.738,
+      "end": 246.692,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c037",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "manual",
+      "start": 246.8,
+      "end": 252.9,
+      "confidence": "high",
+      "id": "m001",
+      "text": "Same question for special assessments. How much can each, same question\u2026",
+      "note": "abandoned attempt; clean take follows at 4:14.8",
+      "enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 252.869,
+      "end": 254.792,
+      "confidence": "medium",
+      "text": "How much can the board levy? Same question for special assessments.",
+      "take_a": [
+        252.869,
+        254.792
+      ],
+      "take_b": [
+        254.792,
+        258.037
+      ],
+      "keep_earlier": false,
+      "match_words": 11,
+      "enabled": true,
+      "note": "\"how much can the\" said twice 4.2s apart",
+      "id": "c038",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 254.151,
+      "end": 254.672,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c039",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 261.302,
+      "end": 265.108,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c040",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 269.735,
+      "end": 270.276,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c041",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 273.581,
+      "end": 274.282,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c042",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 286.748,
+      "end": 287.349,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c043",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 292.935,
+      "end": 294.096,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c044",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 294.216,
+      "end": 309.198,
+      "confidence": "medium",
+      "text": "The third area to review is voting thresholds. Different decisions require different levels of approval, one of simple majority",
+      "take_a": [
+        294.216,
+        309.198
+      ],
+      "take_b": [
+        309.198,
+        319.31
+      ],
+      "keep_earlier": false,
+      "match_words": 19,
+      "enabled": true,
+      "note": "\"the third area to\" said twice 15.0s apart",
+      "id": "c045",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 296.799,
+      "end": 297.56,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c046",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 301.925,
+      "end": 309.078,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c047",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 310.039,
+      "end": 312.081,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c048",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 317.247,
+      "end": 317.568,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c049",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 321.652,
+      "end": 322.333,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c050",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 331.443,
+      "end": 332.385,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c051",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 338.291,
+      "end": 338.575,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c052",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 343.264,
+      "end": 343.746,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c053",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 358.035,
+      "end": 361.441,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c054",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 361.561,
+      "end": 363.243,
+      "confidence": "medium",
+      "text": "They cover board elections, how people get nominated.",
+      "take_a": [
+        361.561,
+        363.243
+      ],
+      "take_b": [
+        363.243,
+        365.645
+      ],
+      "keep_earlier": false,
+      "match_words": 8,
+      "enabled": true,
+      "note": "\"they cover board elections\" said twice 3.0s apart",
+      "id": "c055",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 363.243,
+      "end": 364.584,
+      "confidence": "medium",
+      "text": "how people get nominated. They cover board elections,",
+      "take_a": [
+        363.243,
+        364.584
+      ],
+      "take_b": [
+        364.584,
+        367.067
+      ],
+      "keep_earlier": false,
+      "match_words": 8,
+      "enabled": true,
+      "note": "\"how people get nominated\" said twice 2.8s apart",
+      "id": "c056",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 364.584,
+      "end": 383.485,
+      "confidence": "low",
+      "text": "They cover board elections, how people get nominated, and how long a term runs, whether your terms are staggered. They also cover board elections, the rules around",
+      "take_a": [
+        364.584,
+        383.485
+      ],
+      "take_b": [
+        383.485,
+        392.159
+      ],
+      "keep_earlier": false,
+      "match_words": 4,
+      "enabled": true,
+      "note": "\"how people get nominated\" said twice 20.0s apart; only 4 words match at that distance \u2014 could be a phrase the video leans on, or a reworded retry. Off by default; enable if the transcript shows a real restart. [override carried from previous run]",
+      "id": "c057",
+      "auto_enabled": false
+    },
+    {
+      "reason": "silence",
+      "start": 370.931,
+      "end": 383.365,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c058",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 390.452,
+      "end": 391.158,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c059",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 396.707,
+      "end": 397.769,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c060",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 400.533,
+      "end": 400.954,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c061",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 403.137,
+      "end": 403.598,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c062",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 409.828,
+      "end": 412.152,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c063",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 416.318,
+      "end": 416.78,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c064",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 417.941,
+      "end": 418.242,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c065",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 427.11,
+      "end": 427.69,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c066",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 429.772,
+      "end": 430.353,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c067",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 436.838,
+      "end": 437.679,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c068",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "false_start",
+      "start": 437.799,
+      "end": 439.821,
+      "confidence": "medium",
+      "text": "Here's a time-saving tip.",
+      "note": "next run restarts with \"here's a\"",
+      "id": "c069",
+      "enabled": true,
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 437.799,
+      "end": 440.822,
+      "confidence": "medium",
+      "text": "Here's a time-saving tip.",
+      "take_a": [
+        437.799,
+        440.822
+      ],
+      "take_b": [
+        440.822,
+        441.783
+      ],
+      "keep_earlier": false,
+      "match_words": 4,
+      "enabled": true,
+      "note": "\"here's a timesaving tip\" said twice 3.0s apart",
+      "id": "c070",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 440.021,
+      "end": 440.702,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c071",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "retake",
+      "start": 440.822,
+      "end": 470.129,
+      "confidence": "medium",
+      "text": "Here's a time-saving tip. Drop your governing documents into ChatGPT or CLOD and ask plain language questions. Like, what does my declaration say about maintenance responsibilities? Here's a time saving",
+      "take_a": [
+        440.822,
+        470.129
+      ],
+      "take_b": [
+        470.129,
+        480.656
+      ],
+      "keep_earlier": false,
+      "match_words": 8,
+      "enabled": true,
+      "note": "\"tip drop your governing\" said twice 29.3s apart",
+      "id": "c072",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 441.983,
+      "end": 442.283,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c073",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 451.022,
+      "end": 470.009,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c074",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 479.694,
+      "end": 480.096,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c075",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 484.462,
+      "end": 485.024,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c076",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 496.443,
+      "end": 499.681,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c077",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 509.606,
+      "end": 510.048,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c078",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 511.07,
+      "end": 511.692,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c079",
+      "text": "",
+      "auto_enabled": true
+    },
+    {
+      "reason": "silence",
+      "start": 515.622,
+      "end": 522.922,
+      "confidence": "high",
+      "enabled": true,
+      "note": "sentence/section boundary",
+      "id": "c080",
+      "text": "",
+      "auto_enabled": true
+    }
+  ]
+}
