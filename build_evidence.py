@@ -7,6 +7,7 @@ import os
 import sys
 
 import analyze
+import acoustic_evidence
 import common
 import script_alignment
 
@@ -73,6 +74,11 @@ def build(cfg, episode_id, words_doc, cuts_doc, silences, scripts):
             words_doc['words'], teleprompter['beats'], cfg['alignment'])
     else:
         evidence['alignment'] = {'status': 'no_teleprompter'}
+    if evidence['alignment'].get('units'):
+        evidence['audio']['unit_metrics'] = acoustic_evidence.analyze_source(
+            words_doc['source'], evidence['alignment']['units'], cfg['acoustic'])
+    else:
+        evidence['audio']['unit_metrics'] = []
     return evidence
 
 

@@ -2,6 +2,7 @@
 """Small, dependency-free regression suite for editing invariants."""
 
 import copy
+import array
 import hashlib
 import os
 import sys
@@ -10,6 +11,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(__file__))
 import analyze
+import acoustic_evidence
 import build_evidence
 import common
 import promote_candidate
@@ -18,6 +20,18 @@ import script_alignment
 
 
 class RoughcutTests(unittest.TestCase):
+    def test_acoustic_break_score_rewards_pause_and_live_tail(self):
+        rate = 100
+        samples = array.array('h', [1000] * 400)
+        units = [
+            {'id': 0, 'start': 0, 'end': 1},
+            {'id': 1, 'start': 3, 'end': 4},
+        ]
+        metrics = acoustic_evidence.measure_pcm(
+            samples, rate, units, {'edge_window_seconds': .1, 'long_gap_seconds': 2})
+        self.assertGreater(metrics[0]['performance_break_score'],
+                           metrics[1]['performance_break_score'])
+
     def test_global_alignment_selects_one_best_delivery_per_beat(self):
         def words(text, start, score):
             return [{'i': n, 'w': token, 'start': start + n * .2,

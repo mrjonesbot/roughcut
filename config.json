@@ -57,6 +57,12 @@
     "alignment_asr_weight": 0.04
   },
 
+  "acoustic": {
+    "sample_rate": 16000,
+    "edge_window_seconds": 0.15,
+    "long_gap_seconds": 2.0
+  },
+
   "cut": {
     "min_gap": 0.55,
     "sentence_internal_gap": 1.25,
