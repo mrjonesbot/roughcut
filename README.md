@@ -7,10 +7,10 @@ Stops at an editable Resolve timeline. Graphics, captions and export stay where 
 ```
 raw/nb-yt-07-v1.MOV
    │  transcribe.py     WhisperX, word-level
-   ├─→ episodes/video-07/words.json
+   ├─→ episodes/video-07/roughcut-data/words.json
    │  analyze.py        silence · filler · reset · retake · false start
-   ├─→ episodes/video-07/cuts.json     ← source of truth
-   ├─→ episodes/video-07/review.md     ← what the judgment pass reads
+   ├─→ episodes/video-07/roughcut-data/cuts.json     ← source of truth
+   ├─→ episodes/video-07/roughcut-data/review.md     ← judgment input
    │  build_timeline.py  Resolve API
    └─→ timeline "nb-yt-07-roughcut", marker at every splice
 ```
@@ -34,7 +34,7 @@ raw/nb-yt-07-v1.MOV
 /usr/bin/python3 roughcut/render_preview.py video-07 [--output episodes/video-07/roughcut.mp4]
 /usr/bin/python3 roughcut/render_preview.py video-07 --candidate
 /usr/bin/python3 roughcut/qa_candidate.py video-07
-# Inspect episodes/video-07/roughcut-candidate-contact.jpg and resolve every warning, then:
+# Inspect episodes/video-07/roughcut-data/roughcut-candidate-contact.jpg, then:
 /usr/bin/python3 roughcut/qa_candidate.py video-07 --reuse-transcript --visual-approved \
   --acknowledge-warnings  # only when every printed warning is a reviewed false positive
 /usr/bin/python3 roughcut/promote_candidate.py video-07
@@ -43,8 +43,9 @@ raw/nb-yt-07-v1.MOV
 `run_pipeline.py` discovers footage from the project root's `raw/` directory. It derives
 the episode id from the filename and creates the matching `video-*` output directory when
 needed. Existing `video-*` directories are never consulted to decide what footage exists.
-All episode manifests and transcription checkpoints are written into that output directory;
-the `roughcut/` directory contains only the reusable scripts and tests.
+Reviewable MP4s live directly in each episode directory. Manifests, transcripts, evidence,
+caches, audition audio, contact sheets, and QA receipts live in its `roughcut-data/`
+subdirectory; the tool's top-level `roughcut/` directory contains reusable code only.
 `roughcut-evidence.json` is the deterministic, hash-addressed evidence layer joining every
 transcript pass, script beat, audio silence, protected range and detector decision. Visual
 observations use the same schema when that stage is enabled.

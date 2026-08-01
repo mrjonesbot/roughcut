@@ -2,7 +2,8 @@
   "repo": "derived from the directory containing roughcut/",
   "source_dir": "raw",
   "output_dir": "episodes",
-  "work_dir": "deprecated; episode state lives in <output_dir>/video-* directories",
+  "state_dir": "roughcut-data",
+  "work_dir": "deprecated; episode state lives in <output_dir>/video-*/<state_dir>",
   "script_dir": "scripts",
   "teleprompter_dir": "scripts",
 

@@ -69,6 +69,14 @@ def discover_sources(cfg):
 # --- paths -------------------------------------------------------------------
 
 
+def episode_dir(cfg, vid, create=False):
+    """Directory containing only reviewable episode video outputs."""
+    d = os.path.join(cfg['repo'], cfg.get('output_dir', 'episodes'), vid)
+    if create:
+        os.makedirs(d, exist_ok=True)
+    return d
+
+
 def work_dir(cfg, vid, create=False):
     # Episode state belongs beside the episode output, never inside the tool's
     # source directory. roughcut/ contains code only; the episode directory is
@@ -76,7 +84,8 @@ def work_dir(cfg, vid, create=False):
     # directory per episode forever. This is the ONLY place an episode path is
     # built — every reader and writer must route through it, or a rename here
     # silently strands artifacts at the old location.
-    d = os.path.join(cfg['repo'], cfg.get('output_dir', 'episodes'), vid)
+    d = os.path.join(episode_dir(cfg, vid, create=create),
+                     cfg.get('state_dir', 'roughcut-data'))
     if create:
         os.makedirs(d, exist_ok=True)
     return d

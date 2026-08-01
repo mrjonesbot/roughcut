@@ -91,7 +91,7 @@ def main():
 
     cfg = common.load_config()
     work = common.work_dir(cfg, args.id, create=True)
-    candidate = os.path.join(work, 'roughcut-candidate.mp4')
+    candidate = os.path.join(common.episode_dir(cfg, args.id), 'roughcut-candidate.mp4')
     cuts_path = os.path.join(work, 'cuts.json')
     receipt_path = os.path.join(work, 'candidate-qa.json')
     transcript_path = os.path.join(work, 'candidate-qa-words.json')

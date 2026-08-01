@@ -97,13 +97,13 @@ def main():
             print('%s: no labels' % episode_id)
             failed = True
             continue
-        episode = common.work_dir(cfg, episode_id)
+        episode = common.episode_dir(cfg, episode_id)
         if baseline.get('approved_sha256'):
             actual = sha256(os.path.join(episode, 'roughcut.mp4'))
             if actual != baseline['approved_sha256']:
                 raise SystemExit('IMMUTABLE BASELINE CHANGED: %s' % episode_id)
             print('%s immutable artifact: PASS (%s)' % (episode_id, actual[:12]))
-        candidate_path = args.cuts or os.path.join(episode, 'cuts.json')
+        candidate_path = args.cuts or os.path.join(common.work_dir(cfg, episode_id), 'cuts.json')
         doc = common.read_json(candidate_path)
         active = common.active_cuts(doc)
         predicted = [common.cut_region(c) for c in active]
