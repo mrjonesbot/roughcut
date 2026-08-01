@@ -17,6 +17,18 @@ def sha256(path):
     return h.hexdigest()
 
 
+def receipt_error(candidate, cuts, receipt):
+    if not receipt.get('passed') or not receipt.get('visual_approved'):
+        return 'Candidate QA has not passed with visual approval.'
+    if receipt.get('warnings') and not receipt.get('warnings_acknowledged'):
+        return 'Candidate transcript warnings have not been acknowledged.'
+    if receipt.get('candidate_sha256') != sha256(candidate):
+        return 'Candidate changed after QA; run qa_candidate.py again.'
+    if receipt.get('cuts_sha256') != sha256(cuts):
+        return 'cuts.json changed after QA; render and review a new candidate.'
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('id')
@@ -33,14 +45,9 @@ def main():
     if not os.path.exists(receipt_path):
         raise SystemExit('Candidate has no QA receipt. Run qa_candidate.py first.')
     receipt = common.read_json(receipt_path)
-    if not receipt.get('passed') or not receipt.get('visual_approved'):
-        raise SystemExit('Candidate QA has not passed with visual approval.')
-    if receipt.get('warnings') and not receipt.get('warnings_acknowledged'):
-        raise SystemExit('Candidate transcript warnings have not been acknowledged.')
-    if receipt.get('candidate_sha256') != sha256(candidate):
-        raise SystemExit('Candidate changed after QA; run qa_candidate.py again.')
-    if receipt.get('cuts_sha256') != sha256(cuts):
-        raise SystemExit('cuts.json changed after QA; render and review a new candidate.')
+    error = receipt_error(candidate, cuts, receipt)
+    if error:
+        raise SystemExit(error)
     if os.path.exists(accepted):
         shutil.copy2(accepted, previous)
     os.replace(candidate, accepted)

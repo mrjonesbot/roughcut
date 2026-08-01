@@ -14,6 +14,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import math
 
 import analyze
 import common
@@ -48,10 +49,31 @@ def transcribe_candidate(cfg, candidate, outdir):
     return transcribe.flatten(common.read_json(produced))
 
 
-def contact_sheet(candidate, output, interval):
+def splice_times(doc):
+    cfg_cut = doc.get('config', common.load_config()['cut'])
+    segments = common.segments_from_cuts(doc, cfg_cut.get('min_segment', 0.0))
+    cursor, out = 0.0, []
+    for a, b in segments[:-1]:
+        cursor += b - a
+        out.append(cursor)
+    return out
+
+
+def contact_sheet(candidate, output, joins, fps=30.0):
+    """Sample approach, landing, and reaction at every splice."""
+    times = []
+    for t in joins:
+        times.extend([max(0.0, t - .20), t, t + .20])
+    if not times:
+        times = [0.0]
+    frames = sorted(set(max(0, int(round(t * fps))) for t in times))
+    select = '+'.join('eq(n\\,%d)' % n for n in frames)
+    columns = 6
+    rows = int(math.ceil(len(frames) / float(columns)))
     subprocess.check_call([
         'ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', candidate,
-        '-vf', 'fps=1/%s,scale=320:-1,tile=7x10' % interval,
+        '-vf', "select='%s',scale=240:-1,tile=%dx%d:nb_frames=%d" %
+               (select, columns, rows, len(frames)),
         '-frames:v', '1', output,
     ])
 
@@ -77,6 +99,9 @@ def main():
     sheet_path = os.path.join(episode, 'roughcut-candidate-contact.jpg')
     if not os.path.exists(candidate):
         raise SystemExit('No candidate: %s' % candidate)
+    if not os.path.exists(cuts_path):
+        raise SystemExit('No cut manifest: %s' % cuts_path)
+    cuts_doc = common.read_json(cuts_path)
 
     video_hash = sha256(candidate)
     words = None
@@ -114,8 +139,12 @@ def main():
             warnings.append('%d possible rendered-output retake(s) require review' % len(suspects))
 
     duration = float(media['format']['duration'])
-    interval = max(1.0, duration / 70.0)
-    contact_sheet(candidate, sheet_path, interval)
+    video_fps = 30.0
+    if video and video.get('r_frame_rate') and '/' in video['r_frame_rate']:
+        num, den = video['r_frame_rate'].split('/')
+        video_fps = float(num) / float(den)
+    joins = splice_times(cuts_doc)
+    contact_sheet(candidate, sheet_path, joins, video_fps)
     if not args.visual_approved:
         errors.append('visual contact sheet has not been approved')
     if warnings and not args.acknowledge_warnings:
@@ -135,6 +164,7 @@ def main():
         'warnings': warnings,
         'errors': errors,
         'contact_sheet': sheet_path,
+        'splice_count': len(joins),
     }
     common.write_json(receipt_path, receipt)
     print('contact sheet: %s' % os.path.relpath(sheet_path, cfg['repo']))

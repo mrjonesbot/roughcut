@@ -26,6 +26,10 @@ import common
 
 SENTENCE_END = ('.', '?', '!')
 STOPWORDS = set('a an and the to of in is it that this you your i we they for on so but'.split())
+SEMANTIC_REASONS = frozenset({
+    'retake', 'reset', 'false_start', 'filler', 'alignment_reset',
+    'near_retake', 'consensus_reset', 'performance_gap', 'short_island',
+})
 
 
 # --- structure ---------------------------------------------------------------
@@ -305,10 +309,8 @@ def apply_visual_guards(cuts, silences, c):
 
 def apply_protected_ranges(cuts, protected):
     """Prevent future detector passes from deleting editorially approved speech."""
-    semantic = {'retake', 'false_start', 'near_retake', 'consensus_reset',
-                'alignment_reset', 'performance_gap', 'short_island'}
     for cut in cuts:
-        if cut['reason'] not in semantic or not cut.get('enabled', True):
+        if cut['reason'] not in SEMANTIC_REASONS or not cut.get('enabled', True):
             continue
         if any(min(cut['end'], p['end']) - max(cut['start'], p['start']) > 0.05
                for p in protected):
@@ -571,10 +573,11 @@ def carry_overrides(old, fresh):
     return manual + fresh, applied, orphaned
 
 
-def detect(doc, cfg_cut):
+def detect(doc, cfg_cut, audio_silences=None):
     words, duration = doc['words'], doc['duration']
     runs = build_runs(words, cfg_cut['min_gap'])
-    audio_silences = source_silences(doc['source'], cfg_cut)
+    if audio_silences is None:
+        audio_silences = source_silences(doc['source'], cfg_cut)
 
     fillers = set(cfg_cut['filler_words'])
     if cfg_cut.get('_aggressive'):
@@ -622,8 +625,7 @@ def detect(doc, cfg_cut):
 
     # Silence inside a semantic removal is safe even when it fell mid-sentence: the
     # retake/reset/filler decision already removes the performance on both sides.
-    semantic = [x for x in cuts if x['reason'] in
-                ('retake', 'reset', 'false_start', 'filler', 'alignment_reset')
+    semantic = [x for x in cuts if x['reason'] in SEMANTIC_REASONS
                 and x.get('enabled', True)]
     for silence in (x for x in cuts if x['reason'] == 'silence' and not x.get('enabled', True)):
         if any(s['start'] <= silence['start'] and s['end'] >= silence['end'] for s in semantic):
@@ -853,7 +855,8 @@ def main():
                 '  --force        re-detect, carrying manual cuts and overrides across\n'
                 '  --review-only  just refresh review.md from it')
 
-        cuts = detect(words_doc, cfg_cut)
+        audio_silences = source_silences(words_doc['source'], cfg_cut)
+        cuts = detect(words_doc, cfg_cut, audio_silences)
         protected = []
         if os.path.exists(cuts_path):
             previous = common.read_json(cuts_path)
@@ -867,7 +870,7 @@ def main():
             cuts.sort(key=lambda c: (c['start'], c['end']))
         # Manual cuts are carried after detection, so run boundary guards once more
         # on the fully resolved manifest before applying protected keep ranges.
-        apply_visual_guards(cuts, source_silences(words_doc['source'], cfg_cut), cfg_cut)
+        apply_visual_guards(cuts, audio_silences, cfg_cut)
         apply_protected_ranges(cuts, protected)
 
         doc = {

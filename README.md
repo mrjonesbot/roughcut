@@ -16,6 +16,11 @@ raw/nb-yt-07-v1.MOV
 ```
 
 ```bash
+/usr/bin/python3 roughcut/run_pipeline.py 04 05 06a
+
+# Or omit ids to discover every unambiguous raw/nb-yt-*-v* source:
+/usr/bin/python3 roughcut/run_pipeline.py
+
 /usr/bin/python3 roughcut/transcribe.py video-07 [--source raw/…] [--force]
 /usr/bin/python3 roughcut/analyze.py    video-07 [--aggressive-filler] [--force|--review-only]
 /usr/bin/python3 roughcut/build_timeline.py video-07 [--replace] [--dry-run] [--name scratch]
@@ -28,10 +33,15 @@ raw/nb-yt-07-v1.MOV
 /usr/bin/python3 roughcut/promote_candidate.py video-07
 ```
 
+`run_pipeline.py` discovers footage from the project root's `raw/` directory. It derives
+the episode id from the filename and creates the matching `video-*` output directory when
+needed. Existing `video-*` directories are never consulted to decide what footage exists.
+
 The accepted `roughcut.mp4` is now promotion-gated. The QA receipt is tied to hashes of
 both the rendered candidate and `cuts.json`, so a later render or edit invalidates approval.
 QA checks the actual output at 1920x1080, independently transcribes it, reruns retake and
-false-start detection in output time, and creates a full-duration contact sheet. Transcript
+false-start detection in output time, and creates a splice-focused contact sheet with frames
+200ms before, at, and 200ms after every edit. Transcript
 warnings require editorial judgment; visual approval is explicit because facial tics,
 teleprompter glances, and unwanted-but-fluent lines cannot be inferred safely from audio text.
 
@@ -98,8 +108,21 @@ an auto-cut sound like one.
 | `retake_ngram` | 4 | retake cuts fire on ordinary repeated phrasing |
 | `retake_window` | 35s | lower it if distant repeats pair up wrongly |
 | `retake_min_match_far` | 6 | raise it to push more distant retakes into the disabled tier |
+| `consensus_gap_seconds` | 1.0s | raise it if independent-ASR gap resets over-trigger |
+| `performance_gap_seconds` | 2.0s | raise it to preserve more between-take handling time |
+| `performance_slate_words` | good/okay/ok | add only explicit on-set slate words |
+| `auto_short_island` | 0.35s | lower it if intentional very short reactions exist |
+| `visual_guard_min_silence` | 0.40s | raise it if guards engage inside natural micro-pauses |
+| `visual_tail_hold` | 0.20s | raise it to retain more neutral pose before a splice |
+| `visual_head_hold` | 0.12s | raise it to retain more pre-roll before the next word |
+| `visual_guard_boundary_slop` | 0.05s | raise only for small boundary disagreement |
 
 After changing any of them, `analyze.py --force` and redo the judgment pass.
+
+`protected_ranges` in an episode's `cuts.json` is the durable keep-list for approved
+source-time speech. Any overlapping semantic detector—including reset, filler, retake,
+alignment, performance-gap, and short-island cuts—is disabled on re-analysis. Use it only
+after confirming the passage is intentional; ordinary removals belong in `cuts`.
 
 Silence is phrase-aware: sentence-ending and section-length gaps cut automatically;
 short sentence-internal pauses ship disabled so natural delivery rhythm survives. Gaps

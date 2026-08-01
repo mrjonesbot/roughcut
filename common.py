@@ -37,7 +37,29 @@ REASON_COLORS = {
 
 def load_config():
     with open(CONFIG_PATH) as f:
-        return json.load(f)
+        cfg = json.load(f)
+    # The project is always the directory containing roughcut/.  Keeping this
+    # derived makes the tool relocatable and prevents a stale absolute path from
+    # sending inputs or renders to another checkout.
+    cfg['repo'] = os.path.dirname(HERE)
+    return cfg
+
+
+def discover_sources(cfg):
+    """Raw footage keyed by episode id, derived solely from raw filenames.
+
+    Directories named video-* are outputs, never discovery inputs. Multiple files
+    for one episode remain visible so the caller can reject ambiguity explicitly.
+    """
+    root = os.path.join(cfg['repo'], cfg['source_dir'])
+    found = {}
+    for path in sorted(glob.glob(os.path.join(root, '*'))):
+        if os.path.splitext(path)[1].lower() not in ('.mov', '.mp4', '.mxf'):
+            continue
+        match = re.match(r'^nb-yt-(.+?)-v\d+(?:-|\.|$)', os.path.basename(path), re.I)
+        if match:
+            found.setdefault(match.group(1), []).append(os.path.abspath(path))
+    return found
 
 
 # --- paths -------------------------------------------------------------------
