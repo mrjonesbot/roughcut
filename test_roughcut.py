@@ -23,6 +23,27 @@ import visual_evidence
 
 
 class RoughcutTests(unittest.TestCase):
+    def test_consensus_alignment_reset_uses_supported_intersection(self):
+        primary = [{'reason': 'alignment_reset', 'start': 10, 'end': 30,
+                    'note': 'primary collapsed clean speech'}]
+        alternate = [{'reason': 'alignment_reset', 'start': 24, 'end': 28,
+                      'note': 'localized anomaly'}]
+        cuts = analyze.consensus_alignment_resets(primary, alternate)
+        self.assertEqual([(x['start'], x['end']) for x in cuts], [(24, 28)])
+        self.assertEqual(cuts[0]['consensus_bounds']['primary'], [10, 30])
+
+    def test_retake_preserves_head_pad_before_keeper(self):
+        words = []
+        for i, (token, start) in enumerate([
+                ('alpha', 0), ('beta', .2), ('gamma', .4), ('delta.', .6),
+                ('alpha', 2), ('beta', 2.2), ('gamma', 2.4), ('delta.', 2.6)]):
+            words.append({'i': i, 'w': token, 'start': start, 'end': start + .1})
+        cfg = {'retake_ngram': 4, 'retake_max_repeats': 3, 'retake_window': 35,
+               'retake_near_gap': 12, 'retake_min_match_far': 6,
+               'min_gap': .55, 'pad_head': .12}
+        cuts = analyze.detect_retake(words, analyze.build_runs(words, .55), cfg)
+        self.assertAlmostEqual(cuts[0]['end'], 1.88)
+
     def test_residue_fusion_is_shadow_only_and_honors_protection(self):
         alignment = {'units': [
             {'id': 0, 'start': 1, 'end': 3, 'complete': False, 'asr_score': .6},

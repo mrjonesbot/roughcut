@@ -392,6 +392,37 @@ def detect_alignment_resets(doc, c, silences=None):
     return cuts
 
 
+def consensus_alignment_resets(primary, alternate, min_overlap=.25):
+    """Keep only the reset interval independently supported by both alignments.
+
+    Alignment corruption makes sentence boundaries untrustworthy. A secondary pass
+    confirming that *some* anomaly exists is not permission to retain the primary
+    pass's wider boundary: doing that can delete clean speech swallowed by one bogus
+    word. The intersection is the only interval for which both passes provide
+    independent temporal evidence. Other retake detectors may safely expand the
+    abandoned attempt when their own textual evidence supports it.
+    """
+    confirmed = []
+    for cut in primary:
+        matches = []
+        for other in alternate:
+            start, end = max(cut['start'], other['start']), min(cut['end'], other['end'])
+            if end - start > min_overlap:
+                matches.append((end - start, start, end, other))
+        if not matches:
+            continue
+        _, start, end, other = max(matches)
+        bounded = dict(cut, start=start, end=end)
+        bounded['note'] = ((cut.get('note') or '')
+                           + ' [bounded to overlap confirmed by both transcript alignments]')
+        bounded['consensus_bounds'] = {
+            'primary': [round(cut['start'], 3), round(cut['end'], 3)],
+            'alternate': [round(other['start'], 3), round(other['end'], 3)],
+        }
+        confirmed.append(bounded)
+    return confirmed
+
+
 def detect_near_retake(words, c):
     """Adjacent five-word retries with one changed word (everyone -> anyone)."""
     tokens = [common.normalize(w['w']) for w in words]
@@ -707,7 +738,10 @@ def detect_retake(words, runs, c):
                 # n-gram instead would shear the opening words off the keeper
                 # ("But here's the | thing, you don't have to read them cover to cover").
                 restart = sentence_start(words, q, floor_idx=start_idx + 1)
-            a_end = words[restart]['start']
+            # ASR word starts can land just after the initial consonant. Preserve
+            # the configured head pad before the keeper so a retake splice cannot
+            # shear its first phoneme (and so the picture has a short landing).
+            a_end = max(a_start, words[restart]['start'] - c['pad_head'])
             if a_end - a_start < 0.3:
                 continue
 
@@ -824,12 +858,7 @@ def detect(doc, cfg_cut, audio_silences=None, script_text=None):
         # Two independent VAD/alignment passes must identify the same concealed
         # reset. This restores genuine collapsed retries without allowing a single
         # bad alignment to over-cut clean speech.
-        for cut in primary_alignment:
-            if any(min(cut['end'], other['end']) -
-                   max(cut['start'], other['start']) > 0.25
-                   for other in alternate_alignment):
-                cut['note'] += ' [confirmed by both transcript alignments]'
-                cuts.append(cut)
+        cuts += consensus_alignment_resets(primary_alignment, alternate_alignment)
     cuts += detect_filler(runs, fillers, cfg_cut)
     cuts += detect_reset(words, runs, cfg_cut)
     cuts += detect_retake(words, runs, cfg_cut)
