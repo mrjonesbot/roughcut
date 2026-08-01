@@ -3,7 +3,9 @@
 
 import argparse
 import hashlib
+import json
 import os
+import subprocess
 import sys
 
 import analyze
@@ -12,8 +14,10 @@ import common
 import residue_analysis
 import script_alignment
 import take_scoring
+import transcript_anomalies
 import visual_evidence
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMA_VERSION = 1
 
 
@@ -32,6 +36,29 @@ def transcript_passes(words_doc):
     for i, words in enumerate(words_doc.get('consensus_words') or [], 1):
         passes.append({'id': 'consensus-%d' % i, 'words': words})
     return passes
+
+
+def collect_ctc_witness(evidence, cfg, work):
+    c = cfg['transcript_anomalies']
+    spans = transcript_anomalies.witness_spans(
+        evidence['transcript_anomalies']['passes'], c)
+    if not c.get('ctc_enabled') or not spans:
+        return {'status': 'disabled_or_no_anomalies', 'regions': []}
+    fingerprint = {'source_sha256': evidence['source']['sha256'], 'spans': spans}
+    cache = os.path.join(work, 'roughcut-ctc-cache.json')
+    if os.path.exists(cache):
+        cached = common.read_json(cache)
+        if cached.get('fingerprint') == fingerprint:
+            return cached['result']
+    cmd = [os.path.expanduser(c['ctc_python']), os.path.join(HERE, 'ctc_witness.py'),
+           os.path.join(cfg['repo'], evidence['source']['path']), json.dumps(spans)]
+    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if proc.returncode:
+        return {'status': 'error', 'regions': [], 'error': proc.stderr[-2000:]}
+    result = json.loads(proc.stdout)
+    result['status'] = 'collected'
+    common.write_json(cache, {'fingerprint': fingerprint, 'result': result})
+    return result
 
 
 def build(cfg, episode_id, words_doc, cuts_doc, silences, scripts):
@@ -70,6 +97,15 @@ def build(cfg, episode_id, words_doc, cuts_doc, silences, scripts):
             'cuts': cuts_doc['cuts'],
             'protected_ranges': cuts_doc.get('protected_ranges', []),
         },
+    }
+    anomaly_passes = []
+    for transcript in evidence['transcripts']:
+        result = transcript_anomalies.seconds_per_character(
+            transcript['words'], cfg['transcript_anomalies'])
+        anomaly_passes.append(dict(id=transcript['id'], **result))
+    evidence['transcript_anomalies'] = {
+        'authority': 'evidence_only', 'passes': anomaly_passes,
+        'ctc_witness': {'status': 'pending', 'regions': []},
     }
     teleprompter = next((x for x in script_items if x['kind'] == 'teleprompter'), None)
     if teleprompter:
@@ -115,6 +151,8 @@ def main():
     silences = analyze.source_silences(words_doc['source'], cuts_doc['config'])
     evidence = build(cfg, args.id, words_doc, cuts_doc, silences,
                      common.find_scripts(cfg, args.id))
+    evidence['transcript_anomalies']['ctc_witness'] = collect_ctc_witness(
+        evidence, cfg, work)
     evidence['decisions']['cuts_sha256'] = sha256(cuts_path)
     output = os.path.join(work, 'roughcut-evidence.json')
     common.write_json(output, evidence)

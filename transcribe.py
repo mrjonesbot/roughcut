@@ -138,7 +138,9 @@ def main():
         print('Reusing completed primary pass (%d words)…' % len(words), flush=True)
         produced = None
     else:
-        produced = run_whisperx(cfg, wav, out)
+        produced = run_whisperx(cfg, wav, out, [
+            '--condition_on_previous_text', 'False',
+        ])
         words = flatten(common.read_json(produced))
         common.write_json(primary_cache, {'source': source, 'words': words})
 

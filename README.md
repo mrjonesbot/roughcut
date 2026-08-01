@@ -52,6 +52,11 @@ The `residue_analysis` section fuses rejected take traversals, unmatched script 
 acoustic breaks, ASR confidence, and visual anomalies into a ranked review queue. It is
 deliberately `shadow_only`: candidates are evidence for pre-render review and never become
 cuts, while any overlap with a protected range is excluded from recommendations.
+`transcript_anomalies` records seconds-per-character outliers where Whisper alignment is
+likely hiding speech. The top regions are decoded by the cached wav2vec2 CTC model already
+installed with WhisperX. Its rough, frame-synchronous transcript is an independent acoustic
+witness that preserves repetitions Whisper may normalize away; it is evidence-only and
+never creates a cut by itself.
 Written scripts are discovered recursively from the sibling `scripts/` directory
 (`roughcut/../scripts/`), without treating its internal folder layout as part of the API.
 
@@ -110,6 +115,9 @@ is the interpreter that binds `fusionscript.so`.
 WhisperX is the venv wrapper at `~/.buttercut/whisperx`, CPU + int8. Word-level timestamps
 are the point: cutting on segment boundaries clips word onsets, which is exactly what makes
 an auto-cut sound like one.
+All Whisper passes disable previous-text conditioning to reduce fluent-continuation bias.
+The optional CTC witness uses TorchAudio from the same venv and its already-cached
+`WAV2VEC2_ASR_BASE_960H` checkpoint.
 
 ## Tuning
 
@@ -126,6 +134,7 @@ an auto-cut sound like one.
 | `cross_transcript_min_silence` | 0.60s | short performance pauses are being mistaken for restart boundaries |
 | `cross_transcript_script_score` | 0.70 | loose script matches are producing concealed-retry candidates |
 | `alignment_leading_slop` | 0.03s | leading-edge collapsed-word pauses need stricter boundary agreement |
+| `spc_ratio_threshold` | 8.0× | too many normally aligned words are entering CTC review |
 | `retake_ngram` | 4 | retake cuts fire on ordinary repeated phrasing |
 | `retake_window` | 35s | lower it if distant repeats pair up wrongly |
 | `retake_min_match_far` | 6 | raise it to push more distant retakes into the disabled tier |

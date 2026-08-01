@@ -22,6 +22,17 @@
     "chunk_size": 15
   },
 
+  "transcript_anomalies": {
+    "spc_baseline_max_duration": 0.8,
+    "spc_min_duration": 0.8,
+    "spc_ratio_threshold": 8.0,
+    "ctc_enabled": true,
+    "ctc_region_padding": 1.5,
+    "ctc_max_regions_per_pass": 8,
+    "ctc_max_regions": 10,
+    "ctc_python": "~/.buttercut/venv/bin/python"
+  },
+
   "resolve": {
     "project": "nestingbird-yt",
     "media_bin": "video",

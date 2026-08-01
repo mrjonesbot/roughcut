@@ -19,10 +19,22 @@ import regression
 import residue_analysis
 import script_alignment
 import take_scoring
+import transcript_anomalies
 import visual_evidence
 
 
 class RoughcutTests(unittest.TestCase):
+    def test_seconds_per_character_flags_stretched_short_word(self):
+        words = [
+            {'w': 'normal', 'start': 0, 'end': .24},
+            {'w': 'speech', 'start': .3, 'end': .54},
+            {'w': 'some', 'start': 1, 'end': 2.6},
+        ]
+        cfg = {'spc_baseline_max_duration': .8, 'spc_min_duration': .8,
+               'spc_ratio_threshold': 8}
+        result = transcript_anomalies.seconds_per_character(words, cfg)
+        self.assertEqual([x['word'] for x in result['anomalies']], ['some'])
+
     def test_consensus_alignment_reset_uses_supported_intersection(self):
         primary = [{'reason': 'alignment_reset', 'start': 10, 'end': 30,
                     'note': 'primary collapsed clean speech'}]
