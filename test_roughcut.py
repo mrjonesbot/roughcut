@@ -17,9 +17,31 @@ import common
 import promote_candidate
 import regression
 import script_alignment
+import take_scoring
 
 
 class RoughcutTests(unittest.TestCase):
+    def test_take_scoring_prefers_complete_high_confidence_delivery(self):
+        alignment = {
+            'units': [
+                {'id': 0, 'start': 0, 'end': 1, 'complete': False, 'asr_score': .7},
+                {'id': 1, 'start': 3, 'end': 5, 'complete': True, 'asr_score': .95},
+            ],
+            'candidates': [
+                {'unit': 0, 'beat': 2, 'score': .8},
+                {'unit': 1, 'beat': 2, 'score': .8},
+            ],
+        }
+        acoustic = [
+            {'unit_id': 0, 'performance_break_score': .8},
+            {'unit_id': 1, 'performance_break_score': .1},
+        ]
+        cfg = {'complete_bonus': .1, 'asr_weight': .05, 'acoustic_weight': .08,
+               'recency_weight': .03, 'traversal_max_gap': 2}
+        result = take_scoring.score(alignment, acoustic, cfg)
+        self.assertEqual(result['keepers'][0]['unit'], 1)
+        self.assertEqual(result['rejected_traversals'][0]['unit_ids'], [0])
+
     def test_acoustic_break_score_rewards_pause_and_live_tail(self):
         rate = 100
         samples = array.array('h', [1000] * 400)

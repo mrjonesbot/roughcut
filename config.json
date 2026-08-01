@@ -63,6 +63,14 @@
     "long_gap_seconds": 2.0
   },
 
+  "take_scoring": {
+    "complete_bonus": 0.10,
+    "asr_weight": 0.05,
+    "acoustic_weight": 0.08,
+    "recency_weight": 0.03,
+    "traversal_max_gap": 2.0
+  },
+
   "cut": {
     "min_gap": 0.55,
     "sentence_internal_gap": 1.25,

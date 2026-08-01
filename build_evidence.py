@@ -10,6 +10,7 @@ import analyze
 import acoustic_evidence
 import common
 import script_alignment
+import take_scoring
 
 SCHEMA_VERSION = 1
 
@@ -79,6 +80,11 @@ def build(cfg, episode_id, words_doc, cuts_doc, silences, scripts):
             words_doc['source'], evidence['alignment']['units'], cfg['acoustic'])
     else:
         evidence['audio']['unit_metrics'] = []
+    if evidence['alignment'].get('candidates'):
+        evidence['take_scoring'] = take_scoring.score(
+            evidence['alignment'], evidence['audio']['unit_metrics'], cfg['take_scoring'])
+    else:
+        evidence['take_scoring'] = {'status': 'no_alignment_candidates'}
     return evidence
 
 

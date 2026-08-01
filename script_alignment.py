@@ -70,6 +70,7 @@ def align(words, beats, cfg):
     return {
         'algorithm': 'strict-monotonic-max-weight-v1',
         'units': units,
+        'candidates': nodes,
         'selected': selected_nodes,
         'residue_unit_ids': residue,
         'coverage': len({x['beat'] for x in selected_nodes}) / float(max(1, len(beats))),
