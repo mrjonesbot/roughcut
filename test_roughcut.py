@@ -16,12 +16,33 @@ import build_evidence
 import common
 import promote_candidate
 import regression
+import residue_analysis
 import script_alignment
 import take_scoring
 import visual_evidence
 
 
 class RoughcutTests(unittest.TestCase):
+    def test_residue_fusion_is_shadow_only_and_honors_protection(self):
+        alignment = {'units': [
+            {'id': 0, 'start': 1, 'end': 3, 'complete': False, 'asr_score': .6},
+            {'id': 1, 'start': 4, 'end': 8, 'complete': False, 'asr_score': .6},
+        ], 'residue_unit_ids': [0, 1]}
+        acoustic = [{'unit_id': 0, 'performance_break_score': .8},
+                    {'unit_id': 1, 'performance_break_score': .8}]
+        visual = [{'unit_id': 0, 'off_camera_score': .5},
+                  {'unit_id': 1, 'off_camera_score': .5}]
+        cfg = {'incomplete_weight': .24, 'break_weight': .22, 'visual_weight': .1,
+               'low_asr_weight': .1, 'duration_weight': .12,
+               'take_rejection_bonus': .18, 'long_span_seconds': 12,
+               'review_threshold': .42}
+        result = residue_analysis.analyze(
+            alignment, {'rejected_traversals': []}, acoustic, visual,
+            [{'start': 2, 'end': 2.5}], cfg)
+        self.assertEqual(result['authority'], 'shadow_only')
+        self.assertTrue(result['candidates'][0]['protected_conflict'])
+        self.assertFalse(result['candidates'][0]['review_recommended'])
+
     def test_visual_aggregation_penalizes_missing_face(self):
         units = [{'id': 0, 'start': 0, 'end': 1}]
         observations = [

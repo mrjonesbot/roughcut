@@ -9,6 +9,7 @@ import sys
 import analyze
 import acoustic_evidence
 import common
+import residue_analysis
 import script_alignment
 import take_scoring
 import visual_evidence
@@ -93,6 +94,11 @@ def build(cfg, episode_id, words_doc, cuts_doc, silences, scripts):
             evidence['alignment'], evidence['audio']['unit_metrics'], cfg['take_scoring'])
     else:
         evidence['take_scoring'] = {'status': 'no_alignment_candidates'}
+    evidence['residue_analysis'] = residue_analysis.analyze(
+        evidence['alignment'], evidence['take_scoring'],
+        evidence['audio'].get('unit_metrics', []),
+        evidence['visual'].get('unit_metrics', []),
+        evidence['decisions']['protected_ranges'], cfg['residue_analysis'])
     return evidence
 
 

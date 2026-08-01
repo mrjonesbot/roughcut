@@ -28,6 +28,7 @@ raw/nb-yt-07-v1.MOV
 /usr/bin/python3 roughcut/evaluate_acoustics.py video-03 video-04 video-05 video-06a
 /usr/bin/python3 roughcut/evaluate_take_scoring.py video-03 video-04 video-05 video-06a
 /usr/bin/python3 roughcut/evaluate_visuals.py video-03 video-04 video-05 video-06a
+/usr/bin/python3 roughcut/evaluate_residue.py video-03 video-04 video-05 video-06a
 /usr/bin/python3 roughcut/render_audition.py video-07
 /usr/bin/python3 roughcut/build_timeline.py video-07 [--replace] [--dry-run] [--name scratch]
 /usr/bin/python3 roughcut/render_preview.py video-07 [--output video-07/roughcut.mp4]
@@ -47,6 +48,10 @@ the `roughcut/` directory contains only the reusable scripts and tests.
 `roughcut-evidence.json` is the deterministic, hash-addressed evidence layer joining every
 transcript pass, script beat, audio silence, protected range and detector decision. Visual
 observations use the same schema when that stage is enabled.
+The `residue_analysis` section fuses rejected take traversals, unmatched script alignment,
+acoustic breaks, ASR confidence, and visual anomalies into a ranked review queue. It is
+deliberately `shadow_only`: candidates are evidence for pre-render review and never become
+cuts, while any overlap with a protected range is excluded from recommendations.
 Written scripts are discovered recursively from the sibling `scripts/` directory
 (`roughcut/../scripts/`), without treating its internal folder layout as part of the API.
 
