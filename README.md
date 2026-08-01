@@ -23,6 +23,8 @@ raw/nb-yt-07-v1.MOV
 
 /usr/bin/python3 roughcut/transcribe.py video-07 [--source raw/…] [--force]
 /usr/bin/python3 roughcut/analyze.py    video-07 [--aggressive-filler] [--force|--review-only]
+/usr/bin/python3 roughcut/build_evidence.py video-07
+/usr/bin/python3 roughcut/render_audition.py video-07
 /usr/bin/python3 roughcut/build_timeline.py video-07 [--replace] [--dry-run] [--name scratch]
 /usr/bin/python3 roughcut/render_preview.py video-07 [--output video-07/roughcut.mp4]
 /usr/bin/python3 roughcut/render_preview.py video-07 --candidate
@@ -38,6 +40,9 @@ the episode id from the filename and creates the matching `video-*` output direc
 needed. Existing `video-*` directories are never consulted to decide what footage exists.
 All episode manifests and transcription checkpoints are written into that output directory;
 the `roughcut/` directory contains only the reusable scripts and tests.
+`roughcut-evidence.json` is the deterministic, hash-addressed evidence layer joining every
+transcript pass, script beat, audio silence, protected range and detector decision. Visual
+observations use the same schema when that stage is enabled.
 Written scripts are discovered recursively from the sibling `scripts/` directory
 (`roughcut/../scripts/`), without treating its internal folder layout as part of the API.
 

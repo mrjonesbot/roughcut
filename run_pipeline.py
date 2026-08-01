@@ -63,6 +63,7 @@ def main():
         if args.force_analyze or os.path.exists(cuts_path):
             analyze_cmd.append('--force')
         run(analyze_cmd)
+        run([py, os.path.join(here, 'build_evidence.py'), vid])
         run([py, os.path.join(here, 'render_audition.py'), vid])
         run([py, os.path.join(here, 'render_preview.py'), vid, '--candidate'])
         # This first pass intentionally blocks on visual approval while caching the

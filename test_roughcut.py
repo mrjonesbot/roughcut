@@ -10,12 +10,19 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(__file__))
 import analyze
+import build_evidence
 import common
 import promote_candidate
 import regression
 
 
 class RoughcutTests(unittest.TestCase):
+    def test_evidence_preserves_independent_transcript_passes(self):
+        doc = {'words': [{'w': 'a'}], 'alternate_words': [{'w': 'b'}],
+               'consensus_words': [[{'w': 'c'}], [{'w': 'd'}]]}
+        self.assertEqual([x['id'] for x in build_evidence.transcript_passes(doc)],
+                         ['primary', 'alternate', 'consensus-1', 'consensus-2'])
+
     def test_region_subtraction(self):
         self.assertEqual(regression.subtract([(0, 10)], [(2, 4), (6, 12)]),
                          [(0, 2), (4, 6)])

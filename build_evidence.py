@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Build the deterministic evidence layer consumed by structural editing stages."""
+
+import argparse
+import hashlib
+import os
+import sys
+
+import analyze
+import common
+
+SCHEMA_VERSION = 1
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(1024 * 1024), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def transcript_passes(words_doc):
+    passes = [{'id': 'primary', 'words': words_doc.get('words') or []}]
+    if words_doc.get('alternate_words'):
+        passes.append({'id': 'alternate', 'words': words_doc['alternate_words']})
+    for i, words in enumerate(words_doc.get('consensus_words') or [], 1):
+        passes.append({'id': 'consensus-%d' % i, 'words': words})
+    return passes
+
+
+def build(cfg, episode_id, words_doc, cuts_doc, silences, scripts):
+    script_items = []
+    for kind in ('teleprompter', 'planning'):
+        path = scripts.get(kind)
+        if not path:
+            continue
+        with open(path) as f:
+            text = f.read()
+        item = {
+            'kind': kind, 'path': os.path.relpath(path, cfg['repo']),
+            'sha256': sha256(path), 'text': text,
+        }
+        if kind == 'teleprompter':
+            item['beats'] = [
+                {'id': i, 'text': beat, 'tokens': analyze.content_tokens(beat)}
+                for i, beat in enumerate(analyze.script_beats(text))
+            ]
+        script_items.append(item)
+    return {
+        'schema_version': SCHEMA_VERSION,
+        'episode': episode_id,
+        'source': {
+            'path': os.path.relpath(words_doc['source'], cfg['repo']),
+            'sha256': sha256(words_doc['source']),
+            'duration': words_doc['duration'], 'fps': words_doc['fps'],
+            'fps_rational': words_doc['fps_rational'], 'frames': words_doc['frames'],
+        },
+        'transcripts': transcript_passes(words_doc),
+        'scripts': script_items,
+        'audio': {'silences': [[round(a, 3), round(b, 3)] for a, b in silences]},
+        'visual': {'status': 'not_collected', 'observations': []},
+        'decisions': {
+            'cuts_sha256': None,
+            'cuts': cuts_doc['cuts'],
+            'protected_ranges': cuts_doc.get('protected_ranges', []),
+        },
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('id')
+    args = ap.parse_args()
+    cfg = common.load_config()
+    work = common.work_dir(cfg, args.id)
+    words_path, cuts_path = os.path.join(work, 'words.json'), os.path.join(work, 'cuts.json')
+    if not os.path.exists(words_path) or not os.path.exists(cuts_path):
+        raise SystemExit('Evidence requires words.json and cuts.json for %s' % args.id)
+    words_doc, cuts_doc = common.read_json(words_path), common.read_json(cuts_path)
+    silences = analyze.source_silences(words_doc['source'], cuts_doc['config'])
+    evidence = build(cfg, args.id, words_doc, cuts_doc, silences,
+                     common.find_scripts(cfg, args.id))
+    evidence['decisions']['cuts_sha256'] = sha256(cuts_path)
+    output = os.path.join(work, 'roughcut-evidence.json')
+    common.write_json(output, evidence)
+    print('evidence: %s (%d transcript passes, %d script assets, %d audio silences)'
+          % (os.path.relpath(output, cfg['repo']), len(evidence['transcripts']),
+             len(evidence['scripts']), len(evidence['audio']['silences'])))
+
+
+if __name__ == '__main__':
+    sys.exit(main())
