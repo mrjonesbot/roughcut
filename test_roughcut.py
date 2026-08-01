@@ -32,6 +32,22 @@ class RoughcutTests(unittest.TestCase):
         self.assertEqual([(x['start'], x['end']) for x in cuts], [(24, 28)])
         self.assertEqual(cuts[0]['consensus_bounds']['primary'], [10, 30])
 
+    def test_alignment_reset_recovers_pause_at_stretched_word_leading_edge(self):
+        doc = {'source': 'unused', 'words': [
+            {'i': 0, 'w': "I've", 'start': 1, 'end': 1.2},
+            {'i': 1, 'w': 'added', 'start': 1.25, 'end': 1.6},
+            {'i': 2, 'w': 'some', 'start': 1.7, 'end': 3.3},
+            {'i': 3, 'w': 'resources.', 'start': 3.4, 'end': 3.8},
+        ]}
+        cfg = {'alignment_anomaly_seconds': 1.5,
+               'alignment_min_speech_side': .2, 'alignment_leading_slop': .03,
+               'alignment_prior_word_slop': .15,
+               'alignment_trailing_slop': .1, 'pad_head': .12}
+        cuts = analyze.detect_alignment_resets(doc, cfg, [(1.69, 2.5)])
+        self.assertEqual(len(cuts), 1)
+        self.assertAlmostEqual(cuts[0]['start'], 1)
+        self.assertAlmostEqual(cuts[0]['end'], 2.38)
+
     def test_retake_preserves_head_pad_before_keeper(self):
         words = []
         for i, (token, start) in enumerate([

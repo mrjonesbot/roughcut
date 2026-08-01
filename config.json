@@ -139,6 +139,8 @@
     "alignment_reset_pause": 0.30,
     "alignment_silence_db": -38,
     "alignment_min_speech_side": 0.20,
+    "alignment_leading_slop": 0.03,
+    "alignment_prior_word_slop": 0.15,
     "alignment_trailing_slop": 0.10,
     "consensus_gap_seconds": 1.0,
     "cross_transcript_ngram": 5,

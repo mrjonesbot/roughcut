@@ -125,6 +125,7 @@ an auto-cut sound like one.
 | `cross_transcript_min_delta` | 1.00s | ordinary timestamp jitter is being mistaken for separate deliveries |
 | `cross_transcript_min_silence` | 0.60s | short performance pauses are being mistaken for restart boundaries |
 | `cross_transcript_script_score` | 0.70 | loose script matches are producing concealed-retry candidates |
+| `alignment_leading_slop` | 0.03s | leading-edge collapsed-word pauses need stricter boundary agreement |
 | `retake_ngram` | 4 | retake cuts fire on ordinary repeated phrasing |
 | `retake_window` | 35s | lower it if distant repeats pair up wrongly |
 | `retake_min_match_far` | 6 | raise it to push more distant retakes into the disabled tier |

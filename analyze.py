@@ -368,9 +368,21 @@ def detect_alignment_resets(doc, c, silences=None):
     silences = silences if silences is not None else source_silences(doc['source'], c)
     cuts = []
     for i, word in suspect:
-        internal = [(a, b) for a, b in silences
-                    if a >= word['start'] + c['alignment_min_speech_side']
-                    and b <= word['end'] - c['alignment_min_speech_side']]
+        strict_internal = [(a, b) for a, b in silences
+                           if a >= word['start'] + c['alignment_min_speech_side']
+                           and b <= word['end'] - c['alignment_min_speech_side']]
+        # A collapsed retry can place the reset pause at the leading edge of a
+        # stretched word: the first attempt ends in the prior word, then omitted
+        # speech resumes inside this word's bogus duration. Accept that topology
+        # only when the pause hugs both word boundaries and leaves real duration
+        # after it. Cross-transcript intersection still decides whether it cuts.
+        prior_end = words[i - 1]['end'] if i else word['start']
+        leading_edge = [(a, b) for a, b in silences
+                        if word['start'] - c['alignment_leading_slop'] <= a
+                        <= word['start'] + c['alignment_leading_slop']
+                        and 0 <= a - prior_end <= c['alignment_prior_word_slop']
+                        and b <= word['end'] - c['alignment_min_speech_side']]
+        internal = strict_internal + [x for x in leading_edge if x not in strict_internal]
         if not internal:
             continue
         # Once an internal reset proves the alignment corrupt, include a trailing
