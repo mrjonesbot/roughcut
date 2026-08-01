@@ -18,9 +18,33 @@ import promote_candidate
 import regression
 import script_alignment
 import take_scoring
+import visual_evidence
 
 
 class RoughcutTests(unittest.TestCase):
+    def test_visual_aggregation_penalizes_missing_face(self):
+        units = [{'id': 0, 'start': 0, 'end': 1}]
+        observations = [
+            {'time': 0, 'face_present': True, 'eyes': 2, 'face_center_offset': .02,
+             'frame_motion': .1, 'mouth_motion': .1},
+            {'time': 1, 'face_present': False, 'eyes': 0, 'face_center_offset': None,
+             'frame_motion': .2, 'mouth_motion': None},
+        ]
+        metric = visual_evidence.aggregate(units, observations)[0]
+        self.assertEqual(metric['face_presence'], .5)
+        self.assertGreater(metric['off_camera_score'], .25)
+
+    def test_visual_transition_scores_face_position_jump(self):
+        cuts = [{'id': 'c1', 'start': 1, 'end': 2, 'enabled': True}]
+        observations = [
+            {'time': 1, 'face_center_x': .4, 'visual_anomaly_score': .1,
+             'frame_motion': .01},
+            {'time': 2, 'face_center_x': .6, 'visual_anomaly_score': .1,
+             'frame_motion': .01},
+        ]
+        score = visual_evidence.score_transitions(cuts, observations)[0]
+        self.assertGreater(score['transition_risk'], .25)
+
     def test_take_scoring_prefers_complete_high_confidence_delivery(self):
         alignment = {
             'units': [

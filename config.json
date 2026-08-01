@@ -75,6 +75,14 @@
     "residue_min_break_score": 0.40
   },
 
+  "visual_evidence": {
+    "enabled": true,
+    "sample_fps": 2.0,
+    "width": 640,
+    "height": 360,
+    "high_motion_fraction": 0.05
+  },
+
   "cut": {
     "min_gap": 0.55,
     "sentence_internal_gap": 1.25,

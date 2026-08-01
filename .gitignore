@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .mlx-deps/
+.vision-deps/
+.vision39-deps/

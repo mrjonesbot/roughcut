@@ -11,6 +11,7 @@ import acoustic_evidence
 import common
 import script_alignment
 import take_scoring
+import visual_evidence
 
 SCHEMA_VERSION = 1
 
@@ -62,7 +63,7 @@ def build(cfg, episode_id, words_doc, cuts_doc, silences, scripts):
         'transcripts': transcript_passes(words_doc),
         'scripts': script_items,
         'audio': {'silences': [[round(a, 3), round(b, 3)] for a, b in silences]},
-        'visual': {'status': 'not_collected', 'observations': []},
+        'visual': {'status': 'pending', 'unit_metrics': []},
         'decisions': {
             'cuts_sha256': None,
             'cuts': cuts_doc['cuts'],
@@ -80,6 +81,13 @@ def build(cfg, episode_id, words_doc, cuts_doc, silences, scripts):
             words_doc['source'], evidence['alignment']['units'], cfg['acoustic'])
     else:
         evidence['audio']['unit_metrics'] = []
+    if cfg['visual_evidence'].get('enabled') and evidence['alignment'].get('units'):
+        evidence['visual'] = visual_evidence.analyze_source(
+            words_doc['source'], evidence['alignment']['units'], cfg['visual_evidence'],
+            os.path.join(common.work_dir(cfg, episode_id), 'roughcut-visual-cache.json'))
+        evidence['visual']['status'] = 'collected'
+        evidence['visual']['transitions'] = visual_evidence.score_transitions(
+            cuts_doc['cuts'], evidence['visual']['observations'])
     if evidence['alignment'].get('candidates'):
         evidence['take_scoring'] = take_scoring.score(
             evidence['alignment'], evidence['audio']['unit_metrics'], cfg['take_scoring'])
