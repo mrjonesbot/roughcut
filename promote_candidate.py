@@ -34,14 +34,14 @@ def main():
     ap.add_argument('id')
     args = ap.parse_args()
     cfg = common.load_config()
-    episode = os.path.join(cfg['repo'], args.id)
+    episode = common.work_dir(cfg, args.id)
     candidate = os.path.join(episode, 'roughcut-candidate.mp4')
     accepted = os.path.join(episode, 'roughcut.mp4')
     previous = os.path.join(episode, 'roughcut-previous.mp4')
     if not os.path.exists(candidate):
         raise SystemExit('No QA candidate: %s' % candidate)
-    cuts = os.path.join(common.work_dir(cfg, args.id), 'cuts.json')
-    receipt_path = os.path.join(common.work_dir(cfg, args.id), 'candidate-qa.json')
+    cuts = os.path.join(episode, 'cuts.json')
+    receipt_path = os.path.join(episode, 'candidate-qa.json')
     if not os.path.exists(receipt_path):
         raise SystemExit('Candidate has no QA receipt. Run qa_candidate.py first.')
     receipt = common.read_json(receipt_path)

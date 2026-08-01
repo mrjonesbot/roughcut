@@ -7,10 +7,10 @@ Stops at an editable Resolve timeline. Graphics, captions and export stay where 
 ```
 raw/nb-yt-07-v1.MOV
    │  transcribe.py     WhisperX, word-level
-   ├─→ video-07/words.json
+   ├─→ episodes/video-07/words.json
    │  analyze.py        silence · filler · reset · retake · false start
-   ├─→ video-07/cuts.json     ← source of truth
-   ├─→ video-07/review.md     ← what the judgment pass reads
+   ├─→ episodes/video-07/cuts.json     ← source of truth
+   ├─→ episodes/video-07/review.md     ← what the judgment pass reads
    │  build_timeline.py  Resolve API
    └─→ timeline "nb-yt-07-roughcut", marker at every splice
 ```
@@ -31,10 +31,10 @@ raw/nb-yt-07-v1.MOV
 /usr/bin/python3 roughcut/evaluate_residue.py video-03 video-04 video-05 video-06a
 /usr/bin/python3 roughcut/render_audition.py video-07
 /usr/bin/python3 roughcut/build_timeline.py video-07 [--replace] [--dry-run] [--name scratch]
-/usr/bin/python3 roughcut/render_preview.py video-07 [--output video-07/roughcut.mp4]
+/usr/bin/python3 roughcut/render_preview.py video-07 [--output episodes/video-07/roughcut.mp4]
 /usr/bin/python3 roughcut/render_preview.py video-07 --candidate
 /usr/bin/python3 roughcut/qa_candidate.py video-07
-# Inspect video-07/roughcut-candidate-contact.jpg and resolve every warning, then:
+# Inspect episodes/video-07/roughcut-candidate-contact.jpg and resolve every warning, then:
 /usr/bin/python3 roughcut/qa_candidate.py video-07 --reuse-transcript --visual-approved \
   --acknowledge-warnings  # only when every printed warning is a reviewed false positive
 /usr/bin/python3 roughcut/promote_candidate.py video-07

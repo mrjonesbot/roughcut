@@ -21,12 +21,20 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(list(found), ['04'])
             self.assertEqual(os.path.basename(found['04'][0]), 'nb-yt-04-v1.MOV')
 
-    def test_work_state_lives_in_sibling_episode_directory(self):
+    def test_work_state_lives_under_the_configured_output_directory(self):
         with tempfile.TemporaryDirectory() as root:
-            cfg = {'repo': root, 'work_dir': 'roughcut'}
+            cfg = {'repo': root, 'output_dir': 'episodes'}
             path = common.work_dir(cfg, 'video-04', create=True)
-            self.assertEqual(path, os.path.join(root, 'video-04'))
+            self.assertEqual(path, os.path.join(root, 'episodes', 'video-04'))
             self.assertTrue(os.path.isdir(path))
+
+    def test_output_directory_is_configurable_and_never_the_repo_root(self):
+        # The rename is the whole point: a config change must move every episode
+        # artifact, so nothing may join repo + id directly.
+        with tempfile.TemporaryDirectory() as root:
+            path = common.work_dir({'repo': root, 'output_dir': 'archive'}, 'video-04')
+            self.assertEqual(path, os.path.join(root, 'archive', 'video-04'))
+            self.assertNotEqual(path, os.path.join(root, 'video-04'))
 
     def test_scripts_are_found_recursively_from_sibling_root(self):
         with tempfile.TemporaryDirectory() as root:

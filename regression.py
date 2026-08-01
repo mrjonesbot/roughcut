@@ -97,7 +97,7 @@ def main():
             print('%s: no labels' % episode_id)
             failed = True
             continue
-        episode = os.path.join(cfg['repo'], episode_id)
+        episode = common.work_dir(cfg, episode_id)
         if baseline.get('approved_sha256'):
             actual = sha256(os.path.join(episode, 'roughcut.mp4'))
             if actual != baseline['approved_sha256']:

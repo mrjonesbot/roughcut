@@ -70,8 +70,12 @@ def discover_sources(cfg):
 
 def work_dir(cfg, vid, create=False):
     # Episode state belongs beside the episode output, never inside the tool's
-    # source directory. roughcut/ contains code only; video-* is created on demand.
-    d = os.path.join(cfg['repo'], vid)
+    # source directory. roughcut/ contains code only; the episode directory is
+    # created on demand under output_dir so the repo root does not grow one
+    # directory per episode forever. This is the ONLY place an episode path is
+    # built — every reader and writer must route through it, or a rename here
+    # silently strands artifacts at the old location.
+    d = os.path.join(cfg['repo'], cfg.get('output_dir', 'episodes'), vid)
     if create:
         os.makedirs(d, exist_ok=True)
     return d

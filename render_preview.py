@@ -63,7 +63,8 @@ def main():
         raise SystemExit('Every segment was cut away.')
 
     default_name = 'roughcut-candidate.mp4' if args.candidate else 'roughcut.mp4'
-    output = args.output or os.path.join(cfg['repo'], args.id, default_name)
+    output = args.output or os.path.join(
+        common.work_dir(cfg, args.id, create=True), default_name)
     output = os.path.abspath(output)
     os.makedirs(os.path.dirname(output), exist_ok=True)
     expr = selection(segments)

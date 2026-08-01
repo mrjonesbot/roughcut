@@ -91,12 +91,11 @@ def main():
 
     cfg = common.load_config()
     work = common.work_dir(cfg, args.id, create=True)
-    episode = os.path.join(cfg['repo'], args.id)
-    candidate = os.path.join(episode, 'roughcut-candidate.mp4')
+    candidate = os.path.join(work, 'roughcut-candidate.mp4')
     cuts_path = os.path.join(work, 'cuts.json')
     receipt_path = os.path.join(work, 'candidate-qa.json')
     transcript_path = os.path.join(work, 'candidate-qa-words.json')
-    sheet_path = os.path.join(episode, 'roughcut-candidate-contact.jpg')
+    sheet_path = os.path.join(work, 'roughcut-candidate-contact.jpg')
     if not os.path.exists(candidate):
         raise SystemExit('No candidate: %s' % candidate)
     if not os.path.exists(cuts_path):
@@ -165,7 +164,9 @@ def main():
         'possible_retakes': suspects,
         'warnings': warnings,
         'errors': errors,
-        'contact_sheet': sheet_path,
+        # Repo-relative: an absolute path here goes stale the moment the episode
+        # directory moves, and the receipt outlives any one layout.
+        'contact_sheet': os.path.relpath(sheet_path, cfg['repo']),
         'splice_count': len(joins),
     }
     common.write_json(receipt_path, receipt)
